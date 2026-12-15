@@ -1,0 +1,117 @@
+﻿@{
+    ViewBag.Title = "AddPatient";
+}
+
+@Styles.Render("~/Content/CSS/AddPatient.css")
+@Scripts.Render("~/Scripts/JS/AddPatient.js")
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Patient</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Add Patient Modal -->
+    <div class="modal-overlay" id="modal-add-patient">
+        <div class="modal-content">
+
+            <!-- Header -->
+            <div class="add-patient-header">
+                <h3>
+                    <i class="fas fa-user-plus"></i> Add New Patient
+                </h3>
+                <button type="button" class="modal-close" onclick="closeModal('modal-add-patient')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div class="add-patient-body">
+
+                <!-- Top Section: Patient Information -->
+                <div class="form-section">
+                    <label class="form-label">Patient Information</label>
+
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="np-name" class="form-control" placeholder="Full Name">
+                    </div>
+
+                    <div class="form-grid-3">
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-venus-mars"></i>
+                            <select id="add-pat-gender" class="form-control">
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-calendar-alt"></i>
+                            <input type="date" id="add-pat-dob" class="form-control" oninput="calculateFromDOB('add-pat-dob', 'add-pat-age')">
+                        </div>
+
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-calendar-alt"></i>
+                            <input type="number" id="add-pat-age" class="form-control" placeholder="Age" oninput="calculateFromAge('add-pat-age', 'add-pat-dob')">
+                        </div>
+                    </div>
+
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <input type="text" id="add-pat-address" class="form-control" placeholder="Address">
+                    </div>
+                </div>
+
+                <!-- Middle Section: Columns -->
+                <div class="form-columns">
+
+                    <!-- Email & Phone -->
+                    <div class="form-section">
+                        <label class="form-label">Email &amp; Phone</label>
+
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="add-pat-email" class="form-control" placeholder="Email">
+                        </div>
+
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-phone"></i>
+                            <input type="text" id="add-pat-phone" class="form-control" placeholder="Phone Number">
+                        </div>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-section">
+                        <label class="form-label">Password</label>
+
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-key"></i>
+                            <input type="password" id="add-pat-newpass" class="form-control has-suffix-icon" placeholder="New Password">
+                            <i class="fas fa-eye suffix-icon" onclick="togglePassword('add-pat-newpass', this)"></i>
+                        </div>
+
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-check-double"></i>
+                            <input type="password" id="add-pat-conpass" class="form-control has-suffix-icon" placeholder="Confirm Password">
+                            <i class="fas fa-eye suffix-icon" onclick="togglePassword('add-pat-conpass', this)"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Save Button -->
+                <button type="button" class="add-patient-save" onclick="savePatient()">
+                    Save Patient
+                </button>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>

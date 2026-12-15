@@ -1,0 +1,225 @@
+﻿
+@{
+    ViewBag.Title = "BranchSchedule";
+}
+
+@Styles.Render("~/Content/CSS/BranchSchedule.css")
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Set Branch Schedule</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Set Branch Schedule Modal -->
+    <div class="modal-overlay" id="modal-branch-schedule">
+        <div class="modal-content">
+
+            <!-- Header -->
+            <div class="branch-sched-header">
+                <div class="branch-sched-header-left">
+                    <h3>+ Set Branch Schedule</h3>
+
+                    <div class="branch-tag" id="sched-branch-name">
+                        <i class="fas fa-hospital"></i> <span id="branch-name-text"></span>
+                    </div>
+
+                    <div class="branch-id" id="sched-branch-id"></div>
+                </div>
+
+                <button type="button" class="modal-close" onclick="closeModal('modal-branch-schedule')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div class="branch-sched-body">
+
+                <!-- Section: Slot Time Settings -->
+                <div class="sched-section">
+                    <h4>Slot Time Settings</h4>
+                    <div class="sched-grid-3">
+
+                        <!-- Opening Time -->
+                        <div class="sched-card">
+                            <div class="sched-card-header">
+                                <i class="fas fa-clock"></i>
+                                <label>Opening Time</label>
+                            </div>
+                            <div class="time-input-row">
+                                <input type="text" id="open-h" class="time-box" maxlength="2" placeholder="08">
+                                <input type="text" id="open-m" class="time-box" maxlength="2" placeholder="00">
+                                <select id="open-ampm" class="time-box">
+                                    <option>AM</option>
+                                    <option>PM</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Closing Time -->
+                        <div class="sched-card">
+                            <div class="sched-card-header">
+                                <i class="fas fa-clock"></i>
+                                <label>Closing Time</label>
+                            </div>
+                            <div class="time-input-row">
+                                <input type="text" id="close-h" class="time-box" maxlength="2" placeholder="11">
+                                <input type="text" id="close-m" class="time-box" maxlength="2" placeholder="00">
+                                <select id="close-ampm" class="time-box">
+                                    <option>AM</option>
+                                    <option>PM</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Duration -->
+                        <div class="sched-card">
+                            <div class="sched-card-header">
+                                <i class="fas fa-hourglass-half"></i>
+                                <label>Duration</label>
+                            </div>
+                            <div class="duration-input-row">
+                                <input type="number" id="slot-duration" class="time-box" placeholder="25">
+                                <span>Min</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Section: Break Times -->
+                <div class="sched-section">
+                    <h4>Break Times</h4>
+                    <div class="sched-grid-2">
+
+                        <!-- Break 1 -->
+                        <div class="sched-card">
+                            <div class="break-header">
+                                <div class="break-title">
+                                    <i class="fas fa-pause-circle"></i>
+                                    <label>Break 1</label>
+                                </div>
+                                <input type="checkbox" id="enable-break1" class="break-toggle" onchange="toggleBreakInputs('break1')">
+                            </div>
+
+                            <div id="break1-inputs" class="break-inputs-disabled">
+                                <div class="break-col">
+                                    <span>Start</span>
+                                    <div class="time-input-row-small">
+                                        <input type="text" id="b1-sh" class="time-box" maxlength="2">
+                                        <input type="text" id="b1-sm" class="time-box" maxlength="2">
+                                        <select id="b1-sampm" class="time-box"><option>AM</option><option>PM</option></select>
+                                    </div>
+                                </div>
+                                <div class="break-col">
+                                    <span>End</span>
+                                    <div class="time-input-row-small">
+                                        <input type="text" id="b1-eh" class="time-box" maxlength="2">
+                                        <input type="text" id="b1-em" class="time-box" maxlength="2">
+                                        <select id="b1-eampm" class="time-box"><option>AM</option><option>PM</option></select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Break 2 -->
+                        <div class="sched-card">
+                            <div class="break-header">
+                                <div class="break-title">
+                                    <i class="fas fa-pause-circle"></i>
+                                    <label>Break 2</label>
+                                </div>
+                                <input type="checkbox" id="enable-break2" class="break-toggle" onchange="toggleBreakInputs('break2')">
+                            </div>
+
+                            <div id="break2-inputs" class="break-inputs-disabled">
+                                <div class="break-col">
+                                    <span>Start</span>
+                                    <div class="time-input-row-small">
+                                        <input type="text" id="b2-sh" class="time-box" maxlength="2">
+                                        <input type="text" id="b2-sm" class="time-box" maxlength="2">
+                                        <select id="b2-sampm" class="time-box"><option>AM</option><option>PM</option></select>
+                                    </div>
+                                </div>
+                                <div class="break-col">
+                                    <span>End</span>
+                                    <div class="time-input-row-small">
+                                        <input type="text" id="b2-eh" class="time-box" maxlength="2">
+                                        <input type="text" id="b2-em" class="time-box" maxlength="2">
+                                        <select id="b2-eampm" class="time-box"><option>AM</option><option>PM</option></select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Section: Generated Slots -->
+                <div class="sched-slots-card">
+                    <div class="slots-header-row">
+                        <div>
+                            <div class="slots-title">
+                                <i class="fas fa-list-ol"></i>
+                                <h4>Generated Slots</h4>
+                            </div>
+                            <p class="slots-info">
+                                <i class="fas fa-exclamation-circle"></i> Click a slot to toggle block or unblock.
+                            </p>
+                        </div>
+                        <button type="button" class="btn-save-schedule" onclick="saveBranchSchedule()">
+                            <i class="fas fa-save"></i> Save Schedule
+                        </button>
+                    </div>
+
+                    <div id="slots-grid" class="slots-grid-container"></div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script>
+                function openModal(id)  { const el = document.getElementById(id); if (el) el.classList.add('active'); }
+                function closeModal(id) { const el = document.getElementById(id); if (el) el.classList.remove('active'); }
+
+                document.querySelectorAll('.modal-overlay').forEach(m => {
+                    m.addEventListener('click', e => { if (e.target === m) m.classList.remove('active'); });
+                });
+                document.addEventListener('keydown', e => {
+                    if (e.key === 'Escape') {
+                        document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
+                    }
+                });
+
+                function toggleBreakInputs(breakId) {
+                    const checkbox = document.getElementById(`enable-${breakId}`);
+                    const inputs = document.getElementById(`${breakId}-inputs`);
+
+                    if (checkbox.checked) {
+                        inputs.classList.remove('break-inputs-disabled');
+                        inputs.classList.add('break-inputs-enabled');
+                    } else {
+                        inputs.classList.remove('break-inputs-enabled');
+                        inputs.classList.add('break-inputs-disabled');
+                    }
+                }
+
+                function saveBranchSchedule() {
+                    // Add your save logic here
+                    closeModal('modal-branch-schedule');
+                }
+
+                // Show modal on load
+                window.addEventListener('DOMContentLoaded', () => {
+                    openModal('modal-branch-schedule');
+                });
+    </script>
+</body>
+</html>

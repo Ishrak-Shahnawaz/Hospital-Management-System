@@ -1,0 +1,122 @@
+﻿@{
+    ViewBag.Title = "BlockDay";
+}
+
+@Styles.Render("~/Content/CSS/BlockDay.css")
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Block Day</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Block Day Modal -->
+    <div class="modal-overlay" id="modal-block-day">
+
+        <div class="modal-content block-day-modal">
+
+            <!-- Modal Header -->
+            <div class="block-day-header">
+                <h3>
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Block Entire Day
+                </h3>
+
+                <button type="button"
+                        class="modal-close"
+                        onclick="closeModal('modal-block-day')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="block-day-body">
+
+                <div class="block-day-warning">
+                    <i class="fas fa-info-circle"></i>
+
+                    <span id="block-day-message">
+                        Are you sure you want to block this day?
+                    </span>
+                </div>
+
+                <div class="block-day-confirmation">
+                    Are you sure?
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="block-day-actions">
+
+                    <button type="button"
+                            class="btn btn-outline"
+                            onclick="closeModal('modal-block-day')">
+                        No, Go Back
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-danger block-day-proceed"
+                            onclick="confirmBlockDay()">
+                        Yes, Proceed
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+            // =========================================
+            // BLOCK DAY MODAL
+            // =========================================
+
+            // Show the modal
+            function openBlockDayModal() {
+                document.getElementById('modal-block-day').classList.add('active');
+            }
+
+            // Close the modal
+            function closeModal(id) {
+                document.getElementById(id).classList.remove('active');
+            }
+
+            // Confirm handler
+            function confirmBlockDay() {
+                // TODO: your actual block-day logic here
+                console.log('Day blocked!');
+
+                // Hide the modal afterward
+                closeModal('modal-block-day');
+
+                // Optional toast
+                // showToast('Day blocked successfully', 'warning');
+            }
+
+            // Click on dark overlay = close
+            document.getElementById('modal-block-day').addEventListener('click', function (e) {
+                if (e.target === this) {
+                    closeModal('modal-block-day');
+                }
+            });
+
+            // Esc key = close
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    closeModal('modal-block-day');
+                }
+            });
+
+            // For testing — auto-open on page load. Remove this later!
+            window.addEventListener('DOMContentLoaded', function () {
+                openBlockDayModal();
+            });
+    </script>
+
+</body>
+</html>

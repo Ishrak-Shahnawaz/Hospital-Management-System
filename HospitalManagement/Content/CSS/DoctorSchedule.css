@@ -1,0 +1,499 @@
+﻿/* =========================================================
+   DOCTOR SCHEDULE MODAL — SCOPED STYLES
+   ========================================================= */
+
+/* ---------- Variables ---------- */
+#modal-doctor-schedule {
+    --primary: #6366f1;
+    --primary-light: #e0e7ff;
+    --primary-gradient: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+    --border: #e2e8f0;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+    /* ---------- 1. Overlay ---------- */
+    #modal-doctor-schedule.modal-overlay {
+        position: fixed !important;
+        inset: 0 !important;
+        display: none;
+        justify-content: center !important;
+        align-items: center !important;
+        padding: 20px !important;
+        background: rgba(15, 23, 42, 0.6) !important;
+        backdrop-filter: blur(8px) !important;
+        z-index: 9999 !important;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+        #modal-doctor-schedule.modal-overlay.active {
+            display: flex !important;
+            opacity: 1;
+        }
+
+    /* ---------- 2. Modal Box ---------- */
+    #modal-doctor-schedule .modal-content {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 95% !important;
+        max-width: 1400px !important;
+        max-height: 95vh !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        background: #f8fafc !important;
+        border-radius: 16px !important;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35) !important;
+        transform: scale(0.95) translateY(20px);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    #modal-doctor-schedule.modal-overlay.active .modal-content {
+        transform: scale(1) translateY(0);
+    }
+
+    /* ---------- 3. Header ---------- */
+    #modal-doctor-schedule .doc-sched-header {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        flex-shrink: 0 !important;
+        padding: 16px 24px !important;
+        background: #ffffff !important;
+        border-bottom: 1px solid var(--border) !important;
+    }
+
+    #modal-doctor-schedule .doc-sched-header-left {
+        display: flex !important;
+        align-items: center !important;
+        gap: 24px !important;
+    }
+
+    #modal-doctor-schedule .patient-avatar {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        width: 48px !important;
+        height: 48px !important;
+        border-radius: 50% !important;
+        background: #e0e7ff !important;
+        color: #4338ca !important;
+        font-size: 16px !important;
+        font-weight: 800 !important;
+    }
+
+    #modal-doctor-schedule .doc-info-group {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 6px !important;
+    }
+
+    #modal-doctor-schedule .doc-name {
+        font-size: 16px !important;
+        font-weight: 800 !important;
+        color: var(--text-main) !important;
+        line-height: 1.2 !important;
+    }
+
+    #modal-doctor-schedule .badge-available {
+        background: #eff6ff !important;
+        color: #1d4ed8 !important;
+        border: 1px solid #bfdbfe !important;
+        padding: 2px 8px !important;
+        font-size: 10px !important;
+        border-radius: 4px !important;
+        font-weight: 800 !important;
+        text-transform: uppercase !important;
+    }
+
+    #modal-doctor-schedule .doc-header-divider {
+        width: 1px !important;
+        height: 32px !important;
+        background: var(--border) !important;
+        margin: 0 12px !important;
+    }
+
+    #modal-doctor-schedule .doc-contact-group {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 6px !important;
+    }
+
+    #modal-doctor-schedule .contact-row {
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        color: var(--text-muted) !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+    }
+
+    #modal-doctor-schedule .modal-close {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        width: 36px !important;
+        height: 36px !important;
+        border: none !important;
+        border-radius: 50% !important;
+        color: var(--text-muted) !important;
+        background: #f1f5f9 !important;
+        font-size: 16px !important;
+        cursor: pointer !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        transition: all 0.3s ease !important;
+    }
+
+        #modal-doctor-schedule .modal-close:hover {
+            color: #ef4444 !important;
+            background: #fee2e2 !important;
+            transform: rotate(90deg) !important;
+        }
+
+    /* ---------- 4. Body Layout ---------- */
+    #modal-doctor-schedule .doc-sched-body {
+        display: flex !important;
+        flex-direction: column !important;
+        flex: 1 !important;
+        min-height: 0 !important;
+        padding: 24px !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+    }
+
+    #modal-doctor-schedule .schedule-layout {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) !important;
+        gap: 24px !important;
+        align-items: stretch !important;
+        width: 100% !important;
+    }
+
+    /* ---------- 5. Calendar Panel ---------- */
+    #modal-doctor-schedule .calendar-card {
+        display: flex !important;
+        flex-direction: column !important;
+        background: #ffffff !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 12px !important;
+        padding: 24px !important;
+        margin-bottom: 0 !important;
+        min-width: 0 !important;
+    }
+
+    #modal-doctor-schedule .calendar-header {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        margin-bottom: 24px !important;
+    }
+
+    #modal-doctor-schedule .calendar-month {
+        font-size: 20px !important;
+        font-weight: 800 !important;
+        color: var(--text-main) !important;
+        margin: 0 !important;
+    }
+
+    #modal-doctor-schedule .calendar-nav-btns {
+        display: flex !important;
+        gap: 8px !important;
+    }
+
+    #modal-doctor-schedule .btn-icon {
+        width: 40px !important;
+        height: 40px !important;
+        padding: 0 !important;
+        border-radius: 50% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border: 1px solid #cbd5e1 !important;
+        background: #ffffff !important;
+        color: #475569 !important;
+        cursor: pointer !important;
+        transition: all 0.2s !important;
+    }
+
+        #modal-doctor-schedule .btn-icon:hover {
+            background: #f8fafc !important;
+            border-color: #94a3b8 !important;
+        }
+
+    /* Date Tiles */
+    #modal-doctor-schedule .date-tile {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        aspect-ratio: 1 / 1 !important;
+        border-radius: 8px !important;
+        font-size: 16px !important;
+        font-weight: 800 !important;
+        cursor: pointer !important;
+        transition: all 0.2s !important;
+        border: 2px solid transparent !important;
+    }
+
+        #modal-doctor-schedule .date-tile span {
+            font-size: 11px !important;
+            font-weight: 600 !important;
+            opacity: 0.7 !important;
+        }
+
+        #modal-doctor-schedule .date-tile:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: var(--shadow-sm) !important;
+        }
+
+    #modal-doctor-schedule .tile-gray {
+        background: #f8fafc !important;
+        color: var(--text-muted) !important;
+    }
+
+    #modal-doctor-schedule .tile-green {
+        background: #f0fdf4 !important;
+        color: #10b981 !important;
+        border-color: #bbf7d0 !important;
+    }
+
+    #modal-doctor-schedule .tile-blue {
+        background: var(--primary) !important;
+        color: white !important;
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3) !important;
+    }
+
+    #modal-doctor-schedule .tile-red {
+        background: #fef2f2 !important;
+        color: #ef4444 !important;
+        border-color: #fecaca !important;
+    }
+
+    #modal-doctor-schedule .tile-past {
+        background: #f1f5f9 !important;
+        color: #cbd5e1 !important;
+        cursor: not-allowed !important;
+    }
+
+    #modal-doctor-schedule .date-tile.tile-selected {
+        border: 3px solid var(--primary) !important;
+        box-shadow: 0 0 0 4px var(--primary-light) !important;
+        z-index: 2;
+    }
+
+    /* ---------- 6. Editor Panel ---------- */
+    #modal-doctor-schedule .editor-section {
+        display: flex !important;
+        flex-direction: column !important;
+        background: #ffffff !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 12px !important;
+        padding: 24px !important;
+        min-height: 100% !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    #modal-doctor-schedule .editor-header-row {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        width: 100% !important;
+        gap: 12px !important;
+        margin-bottom: 16px !important;
+        flex-wrap: nowrap !important;
+    }
+
+    #modal-doctor-schedule .editor-header-left {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 12px !important;
+        flex-shrink: 0 !important;
+    }
+
+        #modal-doctor-schedule .editor-header-left h3 {
+            font-size: 18px !important;
+            font-weight: 800 !important;
+            color: var(--text-main) !important;
+            margin: 0 !important;
+            white-space: nowrap !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+        }
+
+            #modal-doctor-schedule .editor-header-left h3 i {
+                color: var(--primary) !important;
+            }
+
+    #modal-doctor-schedule .selected-date-badge {
+        background: var(--primary-light) !important;
+        color: var(--primary) !important;
+        padding: 6px 16px !important;
+        border-radius: 50px !important;
+        font-weight: 800 !important;
+        font-size: 13px !important;
+        white-space: nowrap !important;
+    }
+
+    #modal-doctor-schedule .editor-header-right {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        gap: 10px !important;
+        flex-shrink: 0 !important;
+    }
+
+    #modal-doctor-schedule .btn-sm {
+        padding: 8px 14px !important;
+        font-size: 13px !important;
+        border-radius: 6px !important;
+        font-weight: 700 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        cursor: pointer !important;
+        border: none !important;
+        white-space: nowrap !important;
+    }
+
+    #modal-doctor-schedule .btn-primary {
+        background: var(--primary-gradient) !important;
+        color: #ffffff !important;
+        box-shadow: 0 2px 5px rgba(99, 102, 241, 0.2) !important;
+    }
+
+    #modal-doctor-schedule .btn-danger {
+        background: #ef4444 !important;
+        color: #ffffff !important;
+        box-shadow: 0 2px 5px rgba(239, 68, 68, 0.2) !important;
+    }
+
+    /* Table */
+    #modal-doctor-schedule .table-container {
+        border: 1px solid var(--border) !important;
+        border-radius: 8px !important;
+        overflow-x: hidden !important;
+        width: 100% !important;
+    }
+
+    #modal-doctor-schedule table {
+        width: 100% !important;
+        border-collapse: separate !important;
+        border-spacing: 0 !important;
+        table-layout: fixed !important;
+    }
+
+    #modal-doctor-schedule th {
+        padding: 12px 16px !important;
+        font-size: 11px !important;
+        font-weight: 800 !important;
+        color: var(--text-muted) !important;
+        text-transform: uppercase !important;
+        background: #f8fafc !important;
+        border-bottom: 1px solid var(--border) !important;
+        text-align: left !important;
+    }
+
+        #modal-doctor-schedule th:nth-child(1) {
+            width: 25% !important;
+        }
+
+        #modal-doctor-schedule th:nth-child(2) {
+            width: 50% !important;
+        }
+
+        #modal-doctor-schedule th:nth-child(3) {
+            width: 30% !important;
+            text-align: right !important;
+        }
+
+    #modal-doctor-schedule td {
+        padding: 16px !important;
+        font-size: 13px !important;
+        border-bottom: 1px solid var(--border) !important;
+        vertical-align: middle !important;
+        color: var(--text-main) !important;
+    }
+
+    /* Block Banner */
+    #modal-doctor-schedule .leave-banner {
+        background: #fef2f2 !important;
+        border: 1px dashed #fca5a5 !important;
+        border-radius: 12px !important;
+        padding: 40px !important;
+        text-align: center !important;
+        color: #ef4444 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 8px !important;
+    }
+
+        #modal-doctor-schedule .leave-banner i {
+            font-size: 48px !important;
+            margin-bottom: 8px !important;
+        }
+
+        #modal-doctor-schedule .leave-banner h3 {
+            color: #b91c1c !important;
+            margin: 0 !important;
+            font-size: 20px !important;
+            font-weight: 800 !important;
+        }
+
+        #modal-doctor-schedule .leave-banner p {
+            margin: 0 !important;
+            font-size: 14px !important;
+            font-weight: 600 !important;
+        }
+
+    #modal-doctor-schedule .hidden {
+        display: none !important;
+    }
+
+    #modal-doctor-schedule .flex.justify-end {
+        display: flex !important;
+        justify-content: flex-end !important;
+        gap: 8px !important;
+        margin-top: 16px !important;
+    }
+
+    #modal-doctor-schedule .btn-outline {
+        background: #ffffff !important;
+        color: #475569 !important;
+        border: 1px solid #cbd5e1 !important;
+        padding: 10px 20px !important;
+        border-radius: 8px !important;
+        font-weight: 700 !important;
+        cursor: pointer !important;
+    }
+
+    #modal-doctor-schedule .btn-success {
+        background: #10b981 !important;
+        color: #ffffff !important;
+        padding: 10px 20px !important;
+        border-radius: 8px !important;
+        font-weight: 700 !important;
+        border: none !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+        cursor: pointer !important;
+    }
+
+/* ---------- 7. Responsive ---------- */
+@media (max-width: 1100px) {
+    #modal-doctor-schedule .schedule-layout {
+        grid-template-columns: 1fr !important;
+    }
+}

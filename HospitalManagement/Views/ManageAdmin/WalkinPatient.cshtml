@@ -1,0 +1,176 @@
+﻿@{
+    ViewBag.Title = "WalkinPatient";
+}
+
+@Styles.Render("~/Content/CSS/WalkinPatient.css")
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Walk-in Patient</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Walk-In Patient Modal -->
+    <div class="modal-overlay" id="modal-walkin">
+        <div class="modal-content">
+
+            <!-- Header -->
+            <div class="walkin-header">
+                <h3>
+                    <i class="fas fa-walking"></i> Add Walk-In Patient
+                </h3>
+                <button class="modal-close walkin-close" onclick="closeModal('modal-walkin')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div class="walkin-body">
+
+                <!-- Context info bar (doctor / date / branch / slot / time) -->
+                <div class="walkin-context">
+                    <div class="context-item">
+                        <span>Doctor</span>
+                        <strong id="w-doctor"></strong>
+                    </div>
+                    <div class="context-item">
+                        <span>Date</span>
+                        <strong id="w-date"></strong>
+                    </div>
+                    <div class="context-item">
+                        <span>Branch</span>
+                        <strong id="w-branch"></strong>
+                    </div>
+                    <div class="context-item">
+                        <span>Slot</span>
+                        <strong id="w-slot"></strong>
+                    </div>
+                    <div class="context-item">
+                        <span>Time</span>
+                        <strong id="w-time"></strong>
+                    </div>
+                </div>
+
+                <!-- Search + New Patient -->
+                <div class="walkin-toolbar">
+                    <div class="walkin-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text"
+                               id="w-search"
+                               class="form-control"
+                               placeholder="Search by phone number..."
+                               onkeyup="searchWalkInPatient()">
+                    </div>
+                    <button id="btn-new-patient-modal" class="btn-new-patient" onclick="openNewPatientModal('walkin')">
+                        <i class="fas fa-user-plus"></i> New Patient
+                    </button>
+                </div>
+
+                <!-- Results table -->
+                <div class="walkin-table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Patient Details</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th class="text-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="walkin-table-body">
+                            <tr>
+                                <td colspan="4" class="walkin-empty">
+                                    <i class="fas fa-search"></i>
+                                    Search for a patient to add them to the queue.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Inline JS — no external file needed -->
+    <script>
+                /* ---------- Generic modal open/close ---------- */
+                if (typeof window.openModal !== 'function') {
+                    window.openModal = function (id) {
+                        var el = document.getElementById(id);
+                        if (el) el.classList.add('active');
+                    };
+                }
+
+                if (typeof window.closeModal !== 'function') {
+                    window.closeModal = function (id) {
+                        var el = document.getElementById(id);
+                        if (el) el.classList.remove('active');
+                    };
+                }
+
+                /* ---------- Overlay click + Esc to close ---------- */
+                (function () {
+                    var modal = document.getElementById('modal-walkin');
+                    if (!modal) return;
+
+                    modal.addEventListener('click', function (e) {
+                        if (e.target === modal) closeModal('modal-walkin');
+                    });
+
+                    document.addEventListener('keydown', function (e) {
+                        if (e.key === 'Escape' && modal.classList.contains('active')) {
+                            closeModal('modal-walkin');
+                        }
+                    });
+                })();
+
+                /* ---------- Stubs for functions the HTML calls ---------- */
+                if (typeof window.searchWalkInPatient !== 'function') {
+                    window.searchWalkInPatient = function () {
+                        var q = (document.getElementById('w-search').value || '').trim();
+                        var tbody = document.getElementById('walkin-table-body');
+                        if (!tbody) return;
+
+                        if (q.length < 3) {
+                            tbody.innerHTML =
+                                '<tr><td colspan="4" class="walkin-empty">' +
+                                '<i class="fas fa-search"></i> Search for a patient...</td></tr>';
+                            return;
+                        }
+
+                        // TODO: replace with your real filter + render logic.
+                        // Example placeholder:
+                        tbody.innerHTML =
+                            '<tr><td colspan="4" class="walkin-empty">' +
+                            'No patient found. Click <strong>New Patient</strong> to register one.</td></tr>';
+                    };
+                }
+
+                if (typeof window.openNewPatientModal !== 'function') {
+                    window.openNewPatientModal = function (source) {
+                        console.log('openNewPatientModal called with source:', source);
+                        // TODO: open your "New Patient" modal here.
+                    };
+                }
+
+                if (typeof window.confirmWalkIn !== 'function') {
+                    window.confirmWalkIn = function (patientId) {
+                        console.log('confirmWalkIn:', patientId);
+                        // TODO: push into appointmentsDB, refresh table, close modal.
+                        closeModal('modal-walkin');
+                    };
+                }
+
+                /* ---------- Optional: auto-open for testing (remove later) ---------- */
+                window.addEventListener('DOMContentLoaded', () => {
+                    openModal('modal-walkin');
+                });
+    </script>
+
+</body>
+</html>

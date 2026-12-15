@@ -1,0 +1,339 @@
+﻿/* =========================================================
+   PATIENT HISTORY MODAL — SCOPED STYLES
+   ========================================================= */
+
+/* ---------- Variables ---------- */
+#modal-patient-history {
+    --primary: #6366f1;
+    --primary-light: #e0e7ff;
+    --border: #e2e8f0;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+    /* ---------- 1. Overlay ---------- */
+    #modal-patient-history.modal-overlay {
+        position: fixed !important;
+        inset: 0 !important;
+        display: none;
+        justify-content: center !important;
+        align-items: center !important;
+        padding: 20px !important;
+        background: rgba(15, 23, 42, 0.6) !important;
+        backdrop-filter: blur(8px) !important;
+        z-index: 9999 !important;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+        #modal-patient-history.modal-overlay.active {
+            display: flex !important;
+            opacity: 1;
+        }
+
+    /* ---------- 2. Modal Box ---------- */
+    #modal-patient-history .modal-content {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        max-width: 800px !important;
+        max-height: 90vh !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        background: #f8fafc !important;
+        border-radius: 16px !important;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35) !important;
+        transform: scale(0.95) translateY(20px);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    #modal-patient-history.modal-overlay.active .modal-content {
+        transform: scale(1) translateY(0);
+    }
+
+    /* ---------- 3. Header ---------- */
+    #modal-patient-history .history-header {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        flex-shrink: 0 !important;
+        padding: 20px 24px !important;
+        background: #ffffff !important;
+        border-bottom: 1px solid var(--border) !important;
+    }
+
+        #modal-patient-history .history-header h3 {
+            display: flex !important;
+            align-items: center !important;
+            gap: 12px !important;
+            margin: 0 !important;
+            color: var(--text-main) !important;
+            font-size: 22px !important;
+            font-weight: 800 !important;
+        }
+
+            #modal-patient-history .history-header h3 i {
+                color: var(--primary) !important;
+                font-size: 20px !important;
+            }
+
+    #modal-patient-history .modal-close {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        width: 36px !important;
+        height: 36px !important;
+        border: none !important;
+        border-radius: 50% !important;
+        color: var(--text-muted) !important;
+        background: #f1f5f9 !important;
+        font-size: 16px !important;
+        cursor: pointer !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+        #modal-patient-history .modal-close:hover {
+            color: #ef4444 !important;
+            background: #fee2e2 !important;
+        }
+
+    /* ---------- 4. Patient Info Banner ---------- */
+    #modal-patient-history .history-patient-info {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 20px !important;
+        padding: 24px !important;
+        background: #ffffff !important;
+        border-bottom: 1px solid var(--border) !important;
+        flex-shrink: 0 !important;
+    }
+
+    #modal-patient-history .patient-avatar {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        width: 64px !important;
+        height: 64px !important;
+        border-radius: 50% !important;
+        background: #e0e7ff !important; /* Default fallback */
+        color: #4338ca !important;
+        font-size: 20px !important;
+        font-weight: 800 !important;
+        flex-shrink: 0 !important;
+    }
+
+    #modal-patient-history .history-patient-details {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    #modal-patient-history .patient-name {
+        font-size: 18px !important;
+        font-weight: 800 !important;
+        color: var(--text-main) !important;
+    }
+
+    #modal-patient-history .patient-id {
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        color: var(--text-muted) !important;
+        margin-bottom: 8px !important;
+    }
+
+    #modal-patient-history .history-contact {
+        display: flex !important;
+        gap: 24px !important;
+        margin-left: auto !important;
+    }
+
+    #modal-patient-history .contact-item {
+        display: flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+        font-weight: 600 !important;
+        color: var(--text-main) !important;
+        font-size: 14px !important;
+    }
+
+        #modal-patient-history .contact-item i {
+            color: var(--text-muted) !important;
+        }
+
+    /* ---------- 5. History List ---------- */
+    #modal-patient-history .history-list {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 16px !important;
+        padding: 24px !important;
+        max-height: 400px !important;
+        overflow-y: auto !important;
+    }
+
+    /* Cards generated by JS */
+    #modal-patient-history .history-card {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        background: #ffffff !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 12px !important;
+        padding: 16px !important;
+        box-shadow: var(--shadow-sm) !important;
+    }
+
+    #modal-patient-history .history-card-left {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 12px !important;
+    }
+
+    #modal-patient-history .history-card-header {
+        display: flex !important;
+        align-items: center !important;
+        gap: 16px !important;
+    }
+
+    #modal-patient-history .patient-cell-new {
+        display: flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+    }
+
+    #modal-patient-history .patient-info {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    /* Inheriting Avatar style for card inside history */
+    #modal-patient-history .history-card .patient-avatar {
+        width: 36px !important;
+        height: 36px !important;
+        font-size: 12px !important;
+    }
+
+    #modal-patient-history .history-card .patient-name {
+        font-size: 14px !important;
+        white-space: nowrap !important;
+    }
+
+    #modal-patient-history .history-card .patient-id {
+        font-size: 11px !important;
+        white-space: nowrap !important;
+        margin-bottom: 0 !important;
+    }
+
+    #modal-patient-history .history-date-badge {
+        background: #eef2ff !important;
+        color: var(--primary) !important;
+        padding: 8px 16px !important;
+        border-radius: 8px !important;
+        font-weight: 800 !important;
+        font-size: 13px !important;
+        white-space: nowrap !important;
+    }
+
+    /* Tags */
+    #modal-patient-history .history-tags {
+        display: flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+    }
+
+    #modal-patient-history .tag {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        border-radius: 6px !important;
+        font-size: 11px !important;
+        font-weight: 800 !important;
+        padding: 4px 10px !important;
+    }
+
+    #modal-patient-history .tag-branch {
+        background: #f3e8ff !important;
+        color: #7e22ce !important;
+        border: 1px solid #d8b4fe !important;
+    }
+
+    #modal-patient-history .tag-slot {
+        background: #dbeafe !important;
+        color: #1d4ed8 !important;
+        border: 1px solid #bfdbfe !important;
+    }
+
+    #modal-patient-history .tag-time {
+        background: #f8fafc !important;
+        color: #475569 !important;
+        border: 1px solid #e2e8f0 !important;
+    }
+
+    /* Action Button */
+    #modal-patient-history .btn-view-history {
+        background: #10b981 !important;
+        color: #ffffff !important;
+        border: none !important;
+        padding: 8px 16px !important;
+        border-radius: 6px !important;
+        font-size: 13px !important;
+        font-weight: 700 !important;
+        cursor: pointer !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        box-shadow: 0 2px 5px rgba(16, 185, 129, 0.2) !important;
+        transition: all 0.2s ease !important;
+    }
+
+        #modal-patient-history .btn-view-history:hover {
+            background: #059669 !important;
+            transform: translateY(-2px) !important;
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3) !important;
+        }
+
+    /* Empty State */
+    #modal-patient-history .empty-state {
+        text-align: center !important;
+        color: var(--text-muted) !important;
+        padding: 40px !important;
+        background: #ffffff !important;
+        border-radius: 12px !important;
+        border: 1px solid var(--border) !important;
+        font-weight: 600 !important;
+    }
+
+        #modal-patient-history .empty-state i {
+            font-size: 24px !important;
+            margin-bottom: 8px !important;
+            display: block !important;
+            opacity: 0.5 !important;
+        }
+
+/* ---------- 6. Responsive ---------- */
+@media (max-width: 720px) {
+    #modal-patient-history .history-patient-info {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+    }
+
+    #modal-patient-history .history-contact {
+        margin-left: 0 !important;
+        flex-direction: column !important;
+        gap: 12px !important;
+    }
+
+    #modal-patient-history .history-card {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 16px !important;
+    }
+
+    #modal-patient-history .history-card-header {
+        flex-wrap: wrap !important;
+    }
+}

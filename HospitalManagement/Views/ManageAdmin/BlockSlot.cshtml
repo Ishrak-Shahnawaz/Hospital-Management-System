@@ -1,0 +1,91 @@
+﻿@{
+    ViewBag.Title = "BlockSlot";
+}
+
+@Styles.Render("~/Content/CSS/BlockSlot.css")
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Block Slot</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Block Modal -->
+    <div class="modal-overlay" id="modal-block">
+        <div class="modal-content">
+
+            <!-- Header -->
+            <div class="block-header">
+                <h3>
+                    <i class="fas fa-exclamation-triangle"></i> Block Slot
+                </h3>
+                <button type="button" class="modal-close" onclick="closeModal('modal-block')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div class="block-body">
+
+                <!-- Warning Message -->
+                <div class="block-warning">
+                    <i class="fas fa-info-circle"></i>
+                    <span>This appointment will be canceled.</span>
+                </div>
+
+                <!-- Patient Card (Populated via JS) -->
+                <div id="block-patient-card" class="block-patient-card">
+                    <!-- Data injected here -->
+                </div>
+
+                <!-- Confirmation Text -->
+                <div class="block-confirm-text">
+                    Are you sure?
+                </div>
+
+                <!-- Footer Buttons -->
+                <div class="block-footer">
+                    <button type="button" class="btn-block-back" onclick="closeModal('modal-block')">
+                        No, Go Back
+                    </button>
+                    <button type="button" class="btn-block-proceed" onclick="confirmBlock()">
+                        Yes, Proceed
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script>
+                function openModal(id)  { const el = document.getElementById(id); if (el) el.classList.add('active'); }
+                function closeModal(id) { const el = document.getElementById(id); if (el) el.classList.remove('active'); }
+
+                document.querySelectorAll('.modal-overlay').forEach(m => {
+                    m.addEventListener('click', e => { if (e.target === m) m.classList.remove('active'); });
+                });
+                document.addEventListener('keydown', e => {
+                    if (e.key === 'Escape') {
+                        document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
+                    }
+                });
+
+                function confirmBlock() {
+                    // Add your block logic here
+                    closeModal('modal-block');
+                }
+
+                // Show modal on load (for testing)
+                window.addEventListener('DOMContentLoaded', () => {
+                    openModal('modal-block');
+                });
+    </script>
+</body>
+</html>
+

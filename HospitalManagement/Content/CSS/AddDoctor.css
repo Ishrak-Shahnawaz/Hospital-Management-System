@@ -1,0 +1,292 @@
+﻿
+/* =========================================================
+   ADD DOCTOR MODAL
+   ========================================================= */
+
+/* ---------- 1. Modal Overlay ---------- */
+
+#modal-add-doctor {
+    --border: #e2e8f0;
+    --text-main: #0f172a;
+}
+
+    #modal-add-doctor.modal-overlay {
+        position: fixed;
+        inset: 0;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(8px);
+        opacity: 0;
+        z-index: 1000;
+        transition: opacity 0.3s ease;
+    }
+
+        #modal-add-doctor.modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+    /* ---------- 2. Modal Container ---------- */
+
+    #modal-add-doctor .add-doctor-modal {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 800px;
+        max-height: 90vh;
+        padding: 0;
+        overflow: hidden;
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+        transform: scale(0.95) translateY(20px);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    #modal-add-doctor.modal-overlay.active .add-doctor-modal {
+        transform: scale(1) translateY(0);
+    }
+
+/* ---------- 3. Modal Header ---------- */
+
+.add-doctor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 24px;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+}
+
+    .add-doctor-header h3 {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0;
+        color: var(--text-main);
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+        .add-doctor-header h3 i {
+            color: #6366f1;
+            font-size: 18px;
+        }
+
+    /* Close Button */
+
+    .add-doctor-header .modal-close {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 36px;
+        height: 36px;
+        border: none;
+        border-radius: 50%;
+        color: #64748b;
+        background: #f1f5f9;
+        font-size: 16px;
+        cursor: pointer;
+        transition: all 0.25s ease;
+    }
+
+        .add-doctor-header .modal-close:hover {
+            color: #ef4444;
+            background: #fee2e2;
+            transform: rotate(90deg);
+        }
+
+/* ---------- 4. Modal Body ---------- */
+
+.add-doctor-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    flex: 1;
+    min-height: 0;
+    padding: 24px;
+    overflow-y: auto;
+    background: #f8fafc;
+}
+
+/* ---------- 5. Form Columns ---------- */
+
+.add-doctor-column {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+
+/* ---------- 6. Form Sections ---------- */
+
+.add-doctor-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+    /* Section Labels */
+
+    .add-doctor-section .form-label {
+        margin-bottom: 4px;
+        color: #64748b;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+    }
+
+    /* ---------- 7. Input Wrappers ---------- */
+
+    .add-doctor-section .input-icon-wrapper {
+        position: relative;
+        width: 100%;
+        margin-bottom: 0;
+    }
+
+        .add-doctor-section .input-icon-wrapper > i {
+            position: absolute;
+            top: 50%;
+            left: 16px;
+            z-index: 1;
+            color: #94a3b8;
+            font-size: 14px;
+            pointer-events: none;
+            transform: translateY(-50%);
+        }
+
+        /* ---------- 8. Input Fields ---------- */
+
+        .add-doctor-section .input-icon-wrapper input,
+        .add-doctor-section .input-icon-wrapper select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 16px 12px 44px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            outline: none;
+            color: #0f172a;
+            background-color: #ffffff;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+            /* Placeholder */
+
+            .add-doctor-section .input-icon-wrapper input::placeholder {
+                color: #94a3b8;
+                font-weight: 500;
+            }
+
+            /* Focus Effects */
+
+            .add-doctor-section .input-icon-wrapper input:focus,
+            .add-doctor-section .input-icon-wrapper select:focus {
+                border-color: #6366f1;
+                background-color: #ffffff;
+                box-shadow: 0 0 0 4px #e0e7ff;
+            }
+
+        /* ---------- 9. Select Dropdown ---------- */
+
+        .add-doctor-section .input-icon-wrapper select {
+            padding-right: 40px;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2364748B%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 10px;
+            cursor: pointer;
+        }
+
+    /* ---------- 10. Date Input ---------- */
+
+    .add-doctor-section input[type="date"] {
+        cursor: pointer;
+    }
+
+        .add-doctor-section input[type="date"]::-webkit-calendar-picker-indicator {
+            opacity: 0.5;
+            cursor: pointer;
+            filter: invert(30%);
+        }
+
+            .add-doctor-section input[type="date"]::-webkit-calendar-picker-indicator:hover {
+                opacity: 1;
+            }
+
+/* ---------- 11. Save Doctor Button ---------- */
+
+#modal-add-doctor .add-doctor-save {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: auto;
+    padding: 16px;
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    transition: all 0.25s ease;
+}
+
+    #modal-add-doctor .add-doctor-save:hover {
+        background: linear-gradient(135deg, #4f46e5, #4338ca);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(99, 102, 241, 0.45);
+    }
+
+    #modal-add-doctor .add-doctor-save:active {
+        transform: translateY(0);
+        box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
+    }
+
+/* ---------- 12. Responsive Design ---------- */
+
+@media (max-width: 720px) {
+
+    #modal-add-doctor .add-doctor-modal {
+        max-height: 95vh;
+    }
+
+    .add-doctor-header {
+        padding: 18px 20px;
+    }
+
+        .add-doctor-header h3 {
+            font-size: 17px;
+        }
+
+    .add-doctor-body {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 20px;
+    }
+
+    .add-doctor-column {
+        gap: 16px;
+    }
+
+    .add-doctor-section {
+        padding: 20px;
+    }
+}

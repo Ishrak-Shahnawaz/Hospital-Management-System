@@ -1,0 +1,198 @@
+﻿
+@{
+    ViewBag.Title = "PatientProfile";
+}
+
+@Styles.Render("~/Content/CSS/PatientProfile.css")
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Patient Profile Modal -->
+    <div class="modal-overlay" id="modal-patient-profile">
+        <div class="modal-content">
+
+            <!-- Header -->
+            <div class="profile-header">
+                <h3>
+                    <i class="fas fa-user-circle"></i> Patient Profile
+                </h3>
+                <button type="button" class="modal-close" onclick="closeModal('modal-patient-profile')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div class="profile-body">
+
+                <!-- Basic Info Section -->
+                <div class="form-section">
+                    <div>
+                        <label class="form-label">Full Name</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="prof-pat-name" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="form-grid-3">
+                        <div>
+                            <label class="form-label">Gender</label>
+                            <div class="input-icon-wrapper">
+                                <i class="fas fa-venus-mars"></i>
+                                <select id="prof-pat-gender" class="form-control">
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="form-label">DOB</label>
+                            <div class="input-icon-wrapper">
+                                <i class="fas fa-calendar-alt"></i>
+                                <input type="date" id="prof-pat-dob" class="form-control" oninput="calculateFromDOB('prof-pat-dob', 'prof-pat-age')">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="form-label">Age</label>
+                            <div class="input-icon-wrapper">
+                                <i class="fas fa-hourglass-half"></i>
+                                <input type="text" id="prof-pat-age" class="form-control" oninput="calculateFromAge('prof-pat-age', 'prof-pat-dob')">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columns Section -->
+                <div class="form-columns">
+
+                    <!-- Contact Info -->
+                    <div class="form-section">
+                        <label class="form-label">Contact Info</label>
+
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="prof-pat-email" class="form-control">
+                        </div>
+
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-phone"></i>
+                            <input type="text" id="prof-pat-phone" class="form-control">
+                        </div>
+                    </div>
+
+                    <!-- Passwords -->
+                    <div class="form-section">
+                        <label class="form-label">Current Password</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="prof-pat-current-pass" class="form-control has-suffix-icon">
+                            <i class="fas fa-eye suffix-icon" onclick="togglePassword('prof-pat-current-pass', this)"></i>
+                        </div>
+
+                        <div class="profile-divider"></div>
+
+                        <label class="form-label">Change Password</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-key"></i>
+                            <input type="password" id="prof-pat-new-pass" class="form-control has-suffix-icon" placeholder="New Password">
+                            <i class="fas fa-eye suffix-icon" onclick="togglePassword('prof-pat-new-pass', this)"></i>
+                        </div>
+
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-check-double"></i>
+                            <input type="password" id="prof-pat-confirm-pass" class="form-control has-suffix-icon" placeholder="Confirm Password">
+                            <i class="fas fa-eye suffix-icon" onclick="togglePassword('prof-pat-confirm-pass', this)"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Buttons -->
+                <div class="profile-footer">
+                    <button type="button" class="btn-discard" onclick="openPatientProfile(window.activePatientProfileId)">
+                        Discard Changes
+                    </button>
+                    <button type="button" class="btn-save" onclick="savePatientProfile()">
+                        Save Profile
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script>
+        function openModal(id)  { const el = document.getElementById(id); if (el) el.classList.add('active'); }
+        function closeModal(id) { const el = document.getElementById(id); if (el) el.classList.remove('active'); }
+
+        document.querySelectorAll('.modal-overlay').forEach(m => {
+            m.addEventListener('click', e => { if (e.target === m) m.classList.remove('active'); });
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
+            }
+        });
+
+        function togglePassword(inputId, iconElement) {
+            const input = document.getElementById(inputId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                iconElement.classList.remove('fa-eye');
+                iconElement.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                iconElement.classList.remove('fa-eye-slash');
+                iconElement.classList.add('fa-eye');
+            }
+        }
+
+        function calculateFromDOB(dobId, ageId) {
+            const dobVal = document.getElementById(dobId).value;
+            if (!dobVal) return;
+            const birthDate = new Date(dobVal);
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const m = today.getMonth() - birthDate.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) age--;
+            if (age >= 0) document.getElementById(ageId).value = age;
+        }
+
+        function calculateFromAge(ageId, dobId) {
+            const ageVal = document.getElementById(ageId).value;
+            if (!ageVal || ageVal < 0) return;
+            const today = new Date();
+            const birthYear = today.getFullYear() - parseInt(ageVal);
+            const estimatedDob = new Date(birthYear, 0, 1);
+            document.getElementById(dobId).value = `${estimatedDob.getFullYear()}-${String(estimatedDob.getMonth() + 1).padStart(2, '0')}-${String(estimatedDob.getDate()).padStart(2, '0')}`;
+        }
+
+        function savePatientProfile() {
+            // Add your save logic here
+            closeModal('modal-patient-profile');
+        }
+
+        function openPatientProfile(id) {
+            // Add your fetch logic here
+        }
+
+        // Show modal on load
+        window.addEventListener('DOMContentLoaded', () => {
+            openModal('modal-patient-profile');
+        });
+    </script>
+</body>
+</html>
+

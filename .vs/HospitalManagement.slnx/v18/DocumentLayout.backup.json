@@ -1,0 +1,38 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Ishrak\\Desktop\\VisualStudio\\MVCproject\\HospitalManagement\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{C1E3B29C-05D8-4063-A7DD-B9B489144554}|HospitalManagement\\HospitalManagement.csproj|C:\\Users\\Ishrak\\Desktop\\VisualStudio\\MVCproject\\HospitalManagement\\hospitalmanagement\\models\\doctor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C1E3B29C-05D8-4063-A7DD-B9B489144554}|HospitalManagement\\HospitalManagement.csproj|solutionrelative:hospitalmanagement\\models\\doctor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Doctor.cs",
+              "DocumentMoniker": "C:\\Users\\Ishrak\\Desktop\\VisualStudio\\MVCproject\\HospitalManagement\\HospitalManagement\\Models\\Doctor.cs",
+              "RelativeDocumentMoniker": "HospitalManagement\\Models\\Doctor.cs",
+              "ToolTip": "C:\\Users\\Ishrak\\Desktop\\VisualStudio\\MVCproject\\HospitalManagement\\HospitalManagement\\Models\\Doctor.cs",
+              "RelativeToolTip": "HospitalManagement\\Models\\Doctor.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T09:23:53.629Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

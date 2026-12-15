@@ -1,0 +1,269 @@
+﻿@{
+    ViewBag.Title = "AdminBackground";
+}
+
+@Styles.Render("~/Content/CSS/AdminBackground.css")
+
+@Scripts.Render("~/Scripts/JS/AdminBackground.js")
+@Scripts.Render("~/Scripts/JS/AddDoctor.js")
+@Scripts.Render("~/Scripts/JS/AddPatient.js")
+@Scripts.Render("~/Scripts/JS/AddBranch.js")
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="ManageDoctor.css">
+</head>
+<body>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="profile-section">
+            <div class="avatar-wrapper">
+                <div class="admin-avatar">AC</div>
+                <span class="status-dot"></span>
+            </div>
+            <div class="profile-name">Dr. Sarah (Admin)</div>
+            <div class="profile-role">Clinic Administrator</div>
+        </div>
+
+        <div class="nav-menu">
+            <div class="nav-item active" onclick="switchPage('page-doctors', this)"><i class="fas fa-user-md"></i> Doctors</div>
+            <div class="nav-item" onclick="switchPage('page-patients', this)"><i class="fas fa-hospital-user"></i> Patients</div>
+            <div class="nav-item" onclick="switchPage('page-appointments', this)"><i class="fas fa-calendar-alt"></i> Appointments</div>
+            <div class="nav-item" onclick="switchPage('page-branches', this)"><i class="fas fa-hospital"></i> Branch</div>
+            <div class="nav-item"><i class="fas fa-cog"></i> Profile</div>
+        </div>
+
+        <button class="logout-btn" onclick="showToast('Logged out successfully', 'danger')">
+            <i class="fas fa-power-off"></i> Sign Out
+        </button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <div id="modal-container"></div>
+
+        <!-- 1. DOCTORS PAGE -->
+        <div id="page-doctors" class="page active">
+            <header class="header">
+                <div class="page-title">Manage Doctors</div>
+                <div class="date-badge"><i class="far fa-calendar-alt"></i> <span class="current-date-text"></span></div>
+            </header>
+
+            <!-- Card Wrapper for Doctor Table -->
+            <div class="card doctors-card">
+                <!-- Filter Bar -->
+                <div class="table-header-bar">
+                    <div class="flex gap-2 items-center">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="doc-search" placeholder="Search Doctor..." oninput="renderDoctorsPage()">
+                        </div>
+                        <select class="branch-select" id="doc-status-filter" onchange="renderDoctorsPage()">
+                            <option value="All">All Statuses</option>
+                            <option value="active">Active</option>
+                            <option value="disabled">Disabled</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="openPartialModal('/ManageAdmin/AddDoctor', 'modal-add-doctor')">
+                        <i class="fas fa-plus"></i> Add Doctor <i class="fas fa-user-doctor"></i>
+                    </button>
+                </div>
+
+                <!-- Table -->
+                <div class="table-container">
+                    <table class="doctors-table">
+                        <thead>
+                            <tr>
+                                <th class="th-doc-info">Doctor Info</th>
+                                <th class="th-specialty">Specialty</th>
+                                <th class="th-contact">Contact</th>
+                                <th class="th-status">Status</th>
+                                <th class="th-actions">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="doctor-table-body">
+                            <!-- Your JS will populate this -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. PATIENTS PAGE -->
+        <div id="page-patients" class="page">
+            <header class="header">
+                <div class="page-title">Manage Patients</div>
+                <div class="date-badge"><i class="far fa-calendar-alt"></i> <span class="current-date-text"></span></div>
+            </header>
+
+            <!-- Card Wrapper for Patient Table -->
+            <div class="card patients-card">
+                <!-- Filter Bar -->
+                <div class="table-header-bar">
+                    <div class="flex gap-2 items-center">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="patient-search" placeholder="Search Patient..." oninput="renderPatientsPage()">
+                        </div>
+                        <select class="branch-select" id="patient-status-filter" onchange="renderPatientsPage()">
+                            <option value="all">All Statuses</option>
+                            <option value="active">Active</option>
+                            <option value="disabled">Disabled</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-success" onclick="openPartialModal('/ManageAdmin/AddPatient', 'modal-add-patient')">
+                        <i class="fas fa-plus"></i> Add Patient <i class="fas fa-procedures"></i>
+                    </button>
+
+                </div>
+
+                <!-- Table -->
+                <div class="table-container">
+                    <table class="patients-table">
+                        <thead>
+                            <tr>
+                                <th class="th-patient-info">Patient Info</th>
+                                <th class="th-gender-age">Gender / Age</th>
+                                <th class="th-contact">Contact</th>
+                                <th class="th-status">Status</th>
+                                <th class="th-actions">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patient-table-body">
+                            <!-- Your JS will populate this -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. APPOINTMENTS PAGE -->
+        <div id="page-appointments" class="page">
+            <header class="header">
+                <div class="page-title">Manage Appointments</div>
+                <div class="date-badge"><i class="far fa-calendar-alt"></i> <span class="current-date-text"></span></div>
+            </header>
+
+            <!-- Calendar -->
+            <div class="card calendar-card">
+                <div class="calendar-header">
+                    <h3 class="calendar-month" id="calendar-month-display">October, 2026</h3>
+                    <div class="flex gap-2">
+                        <button class="btn btn-icon btn-outline" onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+                        <button class="btn btn-icon btn-outline" onclick="changeMonth(1)"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+                <div class="calendar-grid" id="calendar-body"></div>
+            </div>
+
+            <!-- Table Card -->
+            <div class="card appointments-card">
+                <div class="appointments-card-header">
+                    <div class="flex items-center gap-2">
+                        <h3><i class="fas fa-list-ul text-primary"></i> View Appointments</h3>
+                        <div class="selected-date-badge" id="table-date-display">Date</div>
+                    </div>
+                </div>
+
+                <div class="table-header-bar">
+                    <div class="flex gap-4 items-center">
+                        <select class="branch-select" id="table-doctor-filter" onchange="renderAppointmentsTable()">
+                            <option value="All">All Doctors</option>
+                        </select>
+                        <select class="branch-select" id="table-status-filter" onchange="renderAppointmentsTable()">
+                            <option value="All">All Statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="available">Available</option>
+                            <option value="complete">Complete</option>
+                            <option value="canceled">Canceled</option>
+                        </select>
+                        <select class="branch-select" id="table-branch-filter" onchange="renderAppointmentsTable()">
+                            <option value="All">All Branches</option>
+                        </select>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="stats-row stats-grid-6">
+                        <div class="stat-pill stat-branch-total"><span class="icon"><i class="fas fa-hospital"></i></span> Branch Total <span class="value" id="stat-branch-total">0</span></div>
+                        <div class="stat-pill stat-mine"><span class="icon"><i class="fas fa-user-check"></i></span> My Allocated <span class="value" id="stat-mine">0</span></div>
+                        <div class="stat-pill stat-avail"><span class="icon"><i class="fas fa-dot-circle"></i></span> Available <span class="value" id="stat-avail">0</span></div>
+                        <div class="stat-pill stat-pend"><span class="icon"><i class="fas fa-clock"></i></span> Pending <span class="value" id="stat-pend">0</span></div>
+                        <div class="stat-pill stat-comp"><span class="icon"><i class="fas fa-check-circle"></i></span> Completed <span class="value" id="stat-comp">0</span></div>
+                        <div class="stat-pill stat-canc"><span class="icon"><i class="fas fa-times-circle"></i></span> Cancelled <span class="value" id="stat-canc">0</span></div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="appointments-table">
+                        <thead>
+                            <tr>
+                                <th class="th-doctor">Doctors Info</th>
+                                <th class="th-patient">Patient Info</th>
+                                <th class="th-schedule">Branch & Schedule</th>
+                                <th class="th-status">Status</th>
+                                <th class="th-actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointments-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. BRANCHES PAGE -->
+        <div id="page-branches" class="page">
+            <header class="header">
+                <div class="page-title">Manage Branches</div>
+                <div class="date-badge"><i class="far fa-calendar-alt"></i> <span class="current-date-text"></span></div>
+            </header>
+
+            <div class="card branches-card">
+                <div class="table-header-bar">
+                    <div class="flex gap-2 items-center">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="branch-search" placeholder="Search Branch ..." oninput="renderBranchesTable()">
+                        </div>
+                        <select class="branch-select" id="branch-status-filter" onchange="renderBranchesTable()">
+                            <option value="All">All Statuses</option>
+                            <option value="active">Active</option>
+                            <option value="disabled">Disabled</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="openPartialModal('/ManageAdmin/AddBranch', 'modal-add-branch')">
+                        <i class="fas fa-plus"></i> Add Branch <i class="fas fa-hospital"></i>
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table class="branches-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 8%; padding-left: 24px;">ID</th>
+                                <th style="width: 18%;">Branch</th>
+                                <th style="width: 25%;">Address</th>
+                                <th style="width: 12%; text-align: center;">Total Slot</th>
+                                <th style="width: 12%; text-align: center;">Status</th>
+                                <th style="width: 25%; text-align: center;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="branches-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
+

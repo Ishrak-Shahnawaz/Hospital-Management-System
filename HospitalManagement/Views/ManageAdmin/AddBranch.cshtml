@@ -1,0 +1,59 @@
+﻿@{
+    ViewBag.Title = "AddBranch";
+}
+
+@Styles.Render("~/Content/CSS/AddBranch.css")
+@Scripts.Render("~/Scripts/JS/AddBranch.js")
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Branch</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Add Branch Modal -->
+    <div class="modal-overlay" id="modal-add-branch">
+        <div class="modal-content">
+
+            <!-- Header -->
+            <div class="branch-header">
+                <h3>
+                    <i class="fas fa-plus"></i> Add New Branch
+                </h3>
+                <button type="button" class="modal-close" onclick="closeModal('modal-add-branch')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div class="branch-body">
+
+                <div class="branch-form-card">
+                    <label class="form-label">Branch Details</label>
+
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-hospital"></i>
+                        <input type="text" id="add-branch-name" class="form-control" placeholder="Branch Name">
+                    </div>
+
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <input type="text" id="add-branch-address" class="form-control" placeholder="Branch Address">
+                    </div>
+                </div>
+
+                <button type="button" class="branch-save-btn" onclick="saveBranch()">
+                    <i class="fas fa-check-circle"></i> Save &amp; Set Schedule
+                </button>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

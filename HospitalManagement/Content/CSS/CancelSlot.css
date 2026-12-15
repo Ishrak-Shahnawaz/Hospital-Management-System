@@ -1,0 +1,232 @@
+﻿/* =========================================================
+   CANCEL APPOINTMENT MODAL — SCOPED STYLES
+   ========================================================= */
+
+/* ---------- Variables ---------- */
+#modal-cancel {
+    --danger: #ef4444;
+    --danger-light: #fee2e2;
+    --border: #e2e8f0;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+}
+
+    /* ---------- 1. Overlay ---------- */
+    #modal-cancel.modal-overlay {
+        position: fixed !important;
+        inset: 0 !important;
+        display: none;
+        justify-content: center !important;
+        align-items: center !important;
+        padding: 20px !important;
+        background: rgba(15, 23, 42, 0.6) !important;
+        backdrop-filter: blur(8px) !important;
+        z-index: 9999 !important;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+        #modal-cancel.modal-overlay.active {
+            display: flex !important;
+            opacity: 1;
+        }
+
+    /* ---------- 2. Modal Box ---------- */
+    #modal-cancel .modal-content {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        max-width: 650px !important;
+        max-height: 90vh !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        background: #ffffff !important;
+        border-radius: 16px !important;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35) !important;
+        transform: scale(0.95) translateY(20px);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    #modal-cancel.modal-overlay.active .modal-content {
+        transform: scale(1) translateY(0);
+    }
+
+    /* ---------- 3. Header ---------- */
+    #modal-cancel .cancel-header {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        flex-shrink: 0 !important;
+        padding: 18px 28px !important;
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+        color: #ffffff !important;
+    }
+
+        #modal-cancel .cancel-header h3 {
+            display: flex !important;
+            align-items: center !important;
+            gap: 12px !important;
+            margin: 0 !important;
+            color: #ffffff !important;
+            font-size: 20px !important;
+            font-weight: 800 !important;
+        }
+
+    #modal-cancel .modal-close {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        width: 32px !important;
+        height: 32px !important;
+        border: none !important;
+        border-radius: 50% !important;
+        color: #ffffff !important;
+        background: rgba(255, 255, 255, 0.2) !important;
+        font-size: 16px !important;
+        cursor: pointer !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        transition: all 0.3s ease !important;
+    }
+
+        #modal-cancel .modal-close:hover {
+            background: rgba(255, 255, 255, 0.35) !important;
+            transform: rotate(90deg) !important;
+        }
+
+    /* ---------- 4. Body ---------- */
+    #modal-cancel .cancel-body {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 20px !important;
+        flex: 1 !important;
+        min-height: 0 !important;
+        padding: 24px 28px !important;
+        overflow-y: auto !important;
+        background: #fffafb !important; /* Slight red-tinted background */
+    }
+
+    /* ---------- 5. Warning Message ---------- */
+    #modal-cancel .cancel-warning {
+        display: flex !important;
+        align-items: center !important;
+        gap: 12px !important;
+        background: var(--danger-light) !important;
+        border: 1px solid #fca5a5 !important;
+        border-radius: 8px !important;
+        padding: 16px !important;
+        color: #b91c1c !important;
+        font-weight: 700 !important;
+        font-size: 14px !important;
+    }
+
+        #modal-cancel .cancel-warning i {
+            font-size: 20px !important;
+        }
+
+    /* ---------- 6. Patient Card Container ---------- */
+    #modal-cancel .cancel-patient-card {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 12px !important;
+        background: #ffffff !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 8px !important;
+        padding: 16px !important;
+    }
+
+    /* ---------- 7. Checkbox Label ---------- */
+    #modal-cancel .cancel-checkbox-label {
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+        cursor: pointer !important;
+        font-weight: 700 !important;
+        font-size: 14px !important;
+        color: var(--text-main) !important;
+        padding: 12px !important;
+        background: #ffffff !important;
+        border-radius: 8px !important;
+        border: 1px solid var(--border) !important;
+        margin: 0 !important;
+    }
+
+    #modal-cancel .cancel-checkbox {
+        width: 18px !important;
+        height: 18px !important;
+        accent-color: var(--danger) !important;
+        cursor: pointer !important;
+        margin: 0 !important;
+    }
+
+    /* ---------- 8. Confirmation Text ---------- */
+    #modal-cancel .cancel-confirm-text {
+        text-align: center !important;
+        font-size: 18px !important;
+        font-weight: 800 !important;
+        color: #b91c1c !important;
+        margin-top: 8px !important;
+    }
+
+    /* ---------- 9. Footer Buttons ---------- */
+    #modal-cancel .cancel-footer {
+        display: flex !important;
+        justify-content: flex-end !important;
+        gap: 12px !important;
+        margin-top: 16px !important;
+    }
+
+    #modal-cancel .btn-cancel-back {
+        background: #ffffff !important;
+        color: #475569 !important;
+        border: 1px solid #cbd5e1 !important;
+        padding: 10px 24px !important;
+        border-radius: 8px !important;
+        font-weight: 700 !important;
+        font-size: 14px !important;
+        cursor: pointer !important;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+        transition: all 0.2s ease !important;
+    }
+
+        #modal-cancel .btn-cancel-back:hover {
+            background: #f8fafc !important;
+            color: #0f172a !important;
+            border-color: #94a3b8 !important;
+        }
+
+    #modal-cancel .btn-cancel-proceed {
+        background: var(--danger) !important;
+        color: #ffffff !important;
+        border: none !important;
+        padding: 10px 24px !important;
+        border-radius: 8px !important;
+        font-weight: 700 !important;
+        font-size: 14px !important;
+        cursor: pointer !important;
+        box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3) !important;
+        transition: all 0.2s ease !important;
+    }
+
+        #modal-cancel .btn-cancel-proceed:hover {
+            background: #dc2626 !important;
+            transform: translateY(-2px) !important;
+            box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4) !important;
+        }
+
+/* ---------- 10. Responsive ---------- */
+@media (max-width: 600px) {
+    #modal-cancel .cancel-body {
+        padding: 20px !important;
+    }
+
+    #modal-cancel .cancel-footer {
+        flex-direction: column-reverse !important;
+    }
+
+        #modal-cancel .cancel-footer button {
+            width: 100% !important;
+        }
+}

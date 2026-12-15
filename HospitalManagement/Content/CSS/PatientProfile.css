@@ -1,0 +1,295 @@
+﻿/* =========================================================
+   PATIENT PROFILE MODAL — SCOPED STYLES
+   ========================================================= */
+
+/* ---------- Variables ---------- */
+#modal-patient-profile {
+    --primary: #10b981;
+    --primary-light: #d1fae5;
+    --border: #e2e8f0;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+}
+
+    /* ---------- 1. Overlay ---------- */
+    #modal-patient-profile.modal-overlay {
+        position: fixed !important;
+        inset: 0 !important;
+        display: none;
+        justify-content: center !important;
+        align-items: center !important;
+        padding: 20px !important;
+        background: rgba(15, 23, 42, 0.6) !important;
+        backdrop-filter: blur(8px) !important;
+        z-index: 9999 !important;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+        #modal-patient-profile.modal-overlay.active {
+            display: flex !important;
+            opacity: 1;
+        }
+
+    /* ---------- 2. Modal Box ---------- */
+    #modal-patient-profile .modal-content {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        max-width: 800px !important;
+        max-height: 90vh !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        background: #ffffff !important;
+        border-radius: 16px !important;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35) !important;
+        transform: scale(0.95) translateY(20px);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    #modal-patient-profile.modal-overlay.active .modal-content {
+        transform: scale(1) translateY(0);
+    }
+
+    /* ---------- 3. Header ---------- */
+    #modal-patient-profile .profile-header {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        flex-shrink: 0 !important;
+        padding: 24px !important;
+        background: #ffffff !important;
+        border-bottom: 1px solid var(--border) !important;
+    }
+
+        #modal-patient-profile .profile-header h3 {
+            display: flex !important;
+            align-items: center !important;
+            gap: 12px !important;
+            margin: 0 !important;
+            color: var(--text-main) !important;
+            font-size: 20px !important;
+            font-weight: 800 !important;
+        }
+
+            #modal-patient-profile .profile-header h3 i {
+                color: var(--primary) !important;
+                font-size: 18px !important;
+            }
+
+    #modal-patient-profile .modal-close {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        width: 36px !important;
+        height: 36px !important;
+        border: none !important;
+        border-radius: 50% !important;
+        color: var(--text-muted) !important;
+        background: #f1f5f9 !important;
+        font-size: 16px !important;
+        cursor: pointer !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        transition: all 0.3s ease !important;
+    }
+
+        #modal-patient-profile .modal-close:hover {
+            color: #ef4444 !important;
+            background: #fee2e2 !important;
+            transform: rotate(90deg) !important;
+        }
+
+    /* ---------- 4. Body ---------- */
+    #modal-patient-profile .profile-body {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 20px !important;
+        flex: 1 !important;
+        min-height: 0 !important;
+        padding: 24px !important;
+        overflow-y: auto !important;
+        background: #f8fafc !important;
+    }
+
+    /* Form Sections */
+    #modal-patient-profile .form-section {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 16px !important;
+        padding: 20px !important;
+        background: #ffffff !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 12px !important;
+        flex: 1;
+        min-width: 0;
+    }
+
+    #modal-patient-profile .form-label {
+        display: block !important;
+        margin-bottom: 6px !important;
+        color: #047857 !important; /* Patient theme green */
+        font-size: 12px !important;
+        font-weight: 800 !important;
+        letter-spacing: 0.5px !important;
+        text-transform: uppercase !important;
+    }
+
+    /* Layouts */
+    #modal-patient-profile .form-grid-3 {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr 1fr !important;
+        gap: 16px !important;
+    }
+
+    #modal-patient-profile .form-columns {
+        display: flex !important;
+        flex-direction: row !important;
+        gap: 16px !important;
+        width: 100% !important;
+    }
+
+    /* ---------- 5. Inputs ---------- */
+    #modal-patient-profile .input-icon-wrapper {
+        position: relative !important;
+        width: 100% !important;
+    }
+
+        #modal-patient-profile .input-icon-wrapper > i:first-child {
+            position: absolute !important;
+            top: 50% !important;
+            left: 16px !important;
+            z-index: 1 !important;
+            color: #64748b !important;
+            font-size: 14px !important;
+            pointer-events: none !important;
+            transform: translateY(-50%) !important;
+        }
+
+    #modal-patient-profile .form-control {
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 12px 16px 12px 44px !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 8px !important;
+        outline: none !important;
+        color: var(--text-main) !important;
+        background-color: #ffffff !important;
+        font-family: inherit !important;
+        font-size: 14px !important;
+        font-weight: 600 !important;
+        box-shadow: none !important;
+        transition: all 0.2s ease;
+    }
+
+        #modal-patient-profile .form-control:focus {
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 0 4px var(--primary-light) !important;
+        }
+
+    #modal-patient-profile select.form-control {
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        -moz-appearance: none !important;
+        background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2364748B%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E") !important;
+        background-repeat: no-repeat !important;
+        background-position: right 16px center !important;
+        background-size: 10px !important;
+        cursor: pointer !important;
+    }
+
+    /* Password Eye Icon */
+    #modal-patient-profile .has-suffix-icon {
+        padding-right: 44px !important;
+    }
+
+    #modal-patient-profile .suffix-icon {
+        position: absolute !important;
+        top: 50% !important;
+        right: 16px !important;
+        left: auto !important;
+        transform: translateY(-50%) !important;
+        cursor: pointer !important;
+        color: #94a3b8 !important;
+        z-index: 2 !important;
+        font-size: 14px !important;
+    }
+
+        #modal-patient-profile .suffix-icon:hover {
+            color: #64748b !important;
+        }
+
+    /* Profile Divider */
+    #modal-patient-profile .profile-divider {
+        height: 1px !important;
+        background: var(--border) !important;
+        margin: 4px 0 !important;
+    }
+
+    /* ---------- 6. Footer Buttons ---------- */
+    #modal-patient-profile .profile-footer {
+        display: flex !important;
+        flex-direction: row !important;
+        gap: 16px !important;
+        margin-top: 8px !important;
+    }
+
+    #modal-patient-profile .btn-discard {
+        display: inline-flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        flex: 1 !important;
+        padding: 16px !important;
+        border: none !important;
+        border-radius: 8px !important;
+        background: #ef4444 !important;
+        color: #ffffff !important;
+        font-size: 16px !important;
+        font-weight: 800 !important;
+        cursor: pointer !important;
+        transition: all 0.25s ease !important;
+    }
+
+        #modal-patient-profile .btn-discard:hover {
+            background: #dc2626 !important;
+            transform: translateY(-2px) !important;
+        }
+
+    #modal-patient-profile .btn-save {
+        display: inline-flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        flex: 1 !important;
+        padding: 16px !important;
+        border: none !important;
+        border-radius: 8px !important;
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+        color: #ffffff !important;
+        font-size: 16px !important;
+        font-weight: 800 !important;
+        cursor: pointer !important;
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3) !important;
+        transition: all 0.25s ease !important;
+    }
+
+        #modal-patient-profile .btn-save:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.45) !important;
+        }
+
+/* ---------- 7. Responsive ---------- */
+@media (max-width: 720px) {
+    #modal-patient-profile .form-grid-3 {
+        grid-template-columns: 1fr !important;
+    }
+
+    #modal-patient-profile .form-columns {
+        flex-direction: column !important;
+    }
+
+    #modal-patient-profile .profile-footer {
+        flex-direction: column-reverse !important;
+    }
+}

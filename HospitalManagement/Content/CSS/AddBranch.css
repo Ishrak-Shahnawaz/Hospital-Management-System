@@ -1,0 +1,210 @@
+﻿/* =========================================================
+   ADD BRANCH MODAL — SCOPED STYLES
+   ========================================================= */
+
+/* ---------- Variables ---------- */
+#modal-add-branch {
+    --primary: #6366f1;
+    --primary-light: #e0e7ff;
+    --primary-gradient: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+    --border: #e2e8f0;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+}
+
+    /* ---------- 1. Overlay ---------- */
+    #modal-add-branch.modal-overlay {
+        position: fixed !important;
+        inset: 0 !important;
+        display: none;
+        justify-content: center !important;
+        align-items: center !important;
+        padding: 20px !important;
+        background: rgba(15, 23, 42, 0.6) !important;
+        backdrop-filter: blur(8px) !important;
+        z-index: 9999 !important;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+        #modal-add-branch.modal-overlay.active {
+            display: flex !important;
+            opacity: 1;
+        }
+
+    /* ---------- 2. Modal Box ---------- */
+    #modal-add-branch .modal-content {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        max-width: 650px !important; /* Fits the standard branch modal width */
+        max-height: 90vh !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        background: #ffffff !important;
+        border-radius: 16px !important;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35) !important;
+        transform: scale(0.95) translateY(20px);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    #modal-add-branch.modal-overlay.active .modal-content {
+        transform: scale(1) translateY(0);
+    }
+
+    /* ---------- 3. Header ---------- */
+    #modal-add-branch .branch-header {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        flex-shrink: 0 !important;
+        padding: 20px 24px !important;
+        background: var(--primary-gradient) !important;
+        color: #ffffff !important;
+    }
+
+        #modal-add-branch .branch-header h3 {
+            display: flex !important;
+            align-items: center !important;
+            gap: 12px !important;
+            margin: 0 !important;
+            color: #ffffff !important;
+            font-size: 20px !important;
+            font-weight: 800 !important;
+        }
+
+    #modal-add-branch .modal-close {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 36px;
+        height: 36px;
+        border: none;
+        border-radius: 50%;
+        color: #64748b;
+        background: #f1f5f9;
+        font-size: 16px;
+        cursor: pointer;
+        transition: all 0.25s ease;
+    }
+
+        #modal-add-branch .modal-close:hover {
+            color: #ef4444;
+            background: #fee2e2;
+            transform: rotate(90deg);
+        }
+
+    /* ---------- 4. Body ---------- */
+    #modal-add-branch .branch-body {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 24px !important;
+        flex: 1 !important;
+        min-height: 0 !important;
+        padding: 32px !important;
+        overflow-y: auto !important;
+        background: #f8fafc !important;
+    }
+
+    /* Form Card */
+    #modal-add-branch .branch-form-card {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 16px !important;
+        padding: 24px !important;
+        background: #ffffff !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 12px !important;
+    }
+
+    #modal-add-branch .form-label {
+        display: block !important;
+        margin-bottom: 4px !important;
+        color: var(--primary) !important;
+        font-size: 14px !important;
+        font-weight: 800 !important;
+        letter-spacing: 0.5px !important;
+        text-transform: uppercase !important;
+    }
+
+    /* ---------- 5. Inputs ---------- */
+    #modal-add-branch .input-icon-wrapper {
+        position: relative !important;
+        width: 100% !important;
+    }
+
+        #modal-add-branch .input-icon-wrapper > i {
+            position: absolute !important;
+            top: 50% !important;
+            left: 16px !important;
+            z-index: 1 !important;
+            color: #94a3b8 !important;
+            font-size: 14px !important;
+            pointer-events: none !important;
+            transform: translateY(-50%) !important;
+        }
+
+    #modal-add-branch .form-control {
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 16px 20px 16px 44px !important; /* Slightly larger padding to match original */
+        border: 2px solid var(--border) !important;
+        border-radius: 10px !important;
+        outline: none !important;
+        color: var(--text-main) !important;
+        background-color: #f8fafc !important;
+        font-family: inherit !important;
+        font-size: 15px !important;
+        font-weight: 600 !important;
+        box-shadow: none !important;
+        transition: all 0.2s ease;
+    }
+
+        #modal-add-branch .form-control::placeholder {
+            color: #94a3b8 !important;
+            font-weight: 500 !important;
+        }
+
+        #modal-add-branch .form-control:focus {
+            background-color: #ffffff !important;
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 0 4px var(--primary-light) !important;
+        }
+
+    /* ---------- 6. Save Button ---------- */
+    #modal-add-branch .branch-save-btn {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 8px !important;
+        width: 100% !important;
+        padding: 16px !important;
+        border: none !important;
+        border-radius: 8px !important;
+        color: #ffffff !important;
+        background: var(--primary-gradient) !important;
+        font-size: 16px !important;
+        font-weight: 800 !important;
+        cursor: pointer !important;
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3) !important;
+        transition: all 0.25s ease !important;
+    }
+
+        #modal-add-branch .branch-save-btn:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.45) !important;
+        }
+
+        #modal-add-branch .branch-save-btn:active {
+            transform: translateY(0) !important;
+            box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3) !important;
+        }
+
+/* ---------- 7. Responsive ---------- */
+@media (max-width: 720px) {
+    #modal-add-branch .branch-body {
+        padding: 20px !important;
+    }
+}

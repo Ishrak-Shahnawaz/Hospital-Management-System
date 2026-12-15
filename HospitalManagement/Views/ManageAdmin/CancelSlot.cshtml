@@ -1,0 +1,98 @@
+﻿@{
+    ViewBag.Title = "CancelSlot";
+}
+
+@Styles.Render("~/Content/CSS/CancelSlot.css")
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancel Appointment</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Cancel Modal -->
+    <div class="modal-overlay" id="modal-cancel">
+        <div class="modal-content">
+
+            <!-- Header -->
+            <div class="cancel-header">
+                <h3>
+                    <i class="fas fa-exclamation-triangle"></i> Cancel Appointment
+                </h3>
+                <button type="button" class="modal-close" onclick="closeModal('modal-cancel')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div class="cancel-body">
+
+                <!-- Warning Message -->
+                <div class="cancel-warning">
+                    <i class="fas fa-info-circle"></i>
+                    <span>This appointment will be canceled.</span>
+                </div>
+
+                <!-- Patient Card (Populated via JS) -->
+                <div id="cancel-patient-card" class="cancel-patient-card">
+                    <!-- Data injected here -->
+                </div>
+
+                <!-- Block Slot Checkbox -->
+                <label class="cancel-checkbox-label">
+                    <input type="checkbox" id="cancel-block-checkbox" class="cancel-checkbox">
+                    Do you want to block this slot as well?
+                </label>
+
+                <!-- Confirmation Text -->
+                <div class="cancel-confirm-text">
+                    Are you sure?
+                </div>
+
+                <!-- Footer Buttons -->
+                <div class="cancel-footer">
+                    <button type="button" class="btn-cancel-back" onclick="closeModal('modal-cancel')">
+                        No, Go Back
+                    </button>
+                    <button type="button" class="btn-cancel-proceed" onclick="confirmCancel()">
+                        Yes, Proceed
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script>
+                function openModal(id)  { const el = document.getElementById(id); if (el) el.classList.add('active'); }
+                function closeModal(id) { const el = document.getElementById(id); if (el) el.classList.remove('active'); }
+
+                document.querySelectorAll('.modal-overlay').forEach(m => {
+                    m.addEventListener('click', e => { if (e.target === m) m.classList.remove('active'); });
+                });
+                document.addEventListener('keydown', e => {
+                    if (e.key === 'Escape') {
+                        document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
+                    }
+                });
+
+                function confirmCancel() {
+                    const blockSlot = document.getElementById('cancel-block-checkbox').checked;
+                    // Add your cancel logic here using blockSlot
+                    closeModal('modal-cancel');
+                }
+
+                // Show modal on load (for testing)
+                window.addEventListener('DOMContentLoaded', () => {
+                    openModal('modal-cancel');
+                });
+    </script>
+</body>
+</html>
+

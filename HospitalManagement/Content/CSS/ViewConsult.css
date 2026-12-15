@@ -1,0 +1,381 @@
+﻿/* =========================================================
+   VIEW CONSULTATION MODAL — SCOPED STYLES
+   ========================================================= */
+
+/* ---------- Overlay ---------- */
+#modal-consult-new.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(8px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    padding: 20px;
+}
+
+    #modal-consult-new.modal-overlay.active {
+        display: flex;
+        opacity: 1;
+    }
+
+/* ---------- Modal box ---------- */
+#modal-consult-new .modal-content {
+    background: #ffffff;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 900px;
+    padding: 0;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+    transform: scale(0.95) translateY(20px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#modal-consult-new.modal-overlay.active .modal-content {
+    transform: scale(1) translateY(0);
+}
+
+/* ---------- Header ---------- */
+#modal-consult-new .consultation-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    padding: 18px 28px;
+    color: #ffffff;
+    flex-shrink: 0;
+}
+
+    #modal-consult-new .consultation-header h3 {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 22px;
+        font-weight: 800;
+        margin: 0;
+        letter-spacing: -0.5px;
+        color: #ffffff;
+    }
+
+#modal-consult-new .modal-close {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+    #modal-consult-new .modal-close:hover {
+        background: rgba(255, 255, 255, 0.35);
+        transform: rotate(90deg);
+    }
+
+/* ---------- Body ---------- */
+#modal-consult-new .consultation-body {
+    padding: 24px 28px;
+    background: #fffdfa;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* ---------- Two-column layout ---------- */
+#modal-consult-new .consultation-columns {
+    display: flex;
+    gap: 20px;
+}
+
+#modal-consult-new .consultation-section {
+    flex: 1;
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 0;
+}
+
+/* Patient section */
+#modal-consult-new .section-patient {
+    background: #ffffff;
+    border: 1px solid #fde68a;
+}
+
+    #modal-consult-new .section-patient h4 {
+        color: #b45309;
+        font-size: 14px;
+        font-weight: 800;
+        margin: 0 0 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border-bottom: 2px solid #fef3c7;
+        padding-bottom: 8px;
+    }
+
+/* Vitals section */
+#modal-consult-new .section-vitals {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+}
+
+    #modal-consult-new .section-vitals h4 {
+        color: #15803d;
+        font-size: 14px;
+        font-weight: 800;
+        margin: 0 0 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border-bottom: 2px solid #dcfce7;
+        padding-bottom: 8px;
+    }
+
+/* ---------- Grid inside each section ---------- */
+#modal-consult-new .consultation-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 16px;
+}
+
+#modal-consult-new .form-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+#modal-consult-new .section-patient .form-label {
+    color: #78716c;
+}
+
+#modal-consult-new .section-vitals .form-label {
+    color: #166534;
+}
+
+/* ---------- Inputs ---------- */
+#modal-consult-new .form-control {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    outline: none;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+    #modal-consult-new .form-control:focus {
+        border-color: #10b981;
+        box-shadow: 0 0 0 4px #d1fae5;
+    }
+
+#modal-consult-new .readonly-input {
+    background: #f8fafc;
+    color: #475569;
+    cursor: not-allowed;
+    font-weight: 700;
+}
+
+    #modal-consult-new .readonly-input:focus {
+        border-color: #e2e8f0;
+        box-shadow: none;
+    }
+
+#modal-consult-new .vitals-input {
+    border-color: #bbf7d0;
+}
+
+    #modal-consult-new .vitals-input:focus {
+        border-color: #10b981;
+        box-shadow: 0 0 0 4px #d1fae5;
+    }
+
+/* ---------- Input suffix (cm / kg) ---------- */
+#modal-consult-new .input-suffix {
+    position: relative;
+}
+
+    #modal-consult-new .input-suffix input {
+        padding-right: 38px;
+    }
+
+    #modal-consult-new .input-suffix span {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 11px;
+        font-weight: 800;
+        color: #166534;
+        pointer-events: none;
+    }
+
+/* ---------- Blood pressure row ---------- */
+#modal-consult-new .bp-row {
+    grid-column: span 2;
+}
+
+#modal-consult-new .bp-inputs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#modal-consult-new .bp-divider {
+    font-weight: 800;
+    color: #15803d;
+    font-size: 16px;
+    user-select: none;
+}
+
+/* ---------- Doctor's Notes ---------- */
+#modal-consult-new .consultation-notes {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+#modal-consult-new .notes-label {
+    color: #475569;
+    font-size: 14px;
+    font-weight: 800;
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+    #modal-consult-new .notes-label i {
+        color: #f59e0b;
+    }
+
+#modal-consult-new #c-note {
+    height: 120px !important;
+    padding: 16px;
+    resize: none;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: inherit;
+    color: #0f172a;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+    #modal-consult-new #c-note:focus {
+        border-color: #10b981;
+        box-shadow: 0 0 0 4px #d1fae5;
+    }
+
+/* ---------- Footer ---------- */
+#modal-consult-new .consultation-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+#modal-consult-new .btn {
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+#modal-consult-new .btn-cancel {
+    background: #ef4444;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+}
+
+    #modal-consult-new .btn-cancel:hover {
+        background: #dc2626;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4);
+    }
+
+#modal-consult-new .btn-save {
+    background: #10b981;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+}
+
+    #modal-consult-new .btn-save:hover {
+        background: #059669;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+    }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+    #modal-consult-new .modal-content {
+        max-height: 95vh;
+    }
+
+    #modal-consult-new .consultation-columns {
+        flex-direction: column;
+    }
+
+    #modal-consult-new .consultation-body {
+        padding: 20px;
+    }
+
+    #modal-consult-new .consultation-header {
+        padding: 16px 20px;
+    }
+
+        #modal-consult-new .consultation-header h3 {
+            font-size: 18px;
+        }
+
+    #modal-consult-new .consultation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #modal-consult-new .bp-row {
+        grid-column: span 1;
+    }
+
+    #modal-consult-new .consultation-footer {
+        justify-content: stretch;
+    }
+
+        #modal-consult-new .consultation-footer .btn {
+            flex: 1;
+        }
+}

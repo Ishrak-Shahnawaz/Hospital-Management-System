@@ -1,0 +1,227 @@
+﻿@{
+    ViewBag.Title = "DoctorSchedule";
+}
+
+@Styles.Render("~/Content/CSS/DoctorSchedule.css")
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Schedule</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Doctor Schedule Modal -->
+    <div class="modal-overlay" id="modal-doctor-schedule">
+        <div class="modal-content">
+
+            <!-- Header -->
+            <div class="doc-sched-header">
+                <div class="doc-sched-header-left">
+                    <div class="patient-avatar" id="sched-doc-avatar">DR</div>
+
+                    <div class="doc-info-group">
+                        <div class="doc-name" id="sched-doc-name">Dr. Name</div>
+                        <div class="doc-specialty-wrapper">
+                            <span class="badge badge-available" id="sched-doc-specialty">Specialty</span>
+                        </div>
+                    </div>
+
+                    <div class="doc-header-divider"></div>
+
+                    <div class="doc-contact-group">
+                        <div class="contact-row">
+                            <i class="far fa-envelope"></i> <span id="sched-doc-email">email</span>
+                        </div>
+                        <div class="contact-row">
+                            <i class="fas fa-phone"></i> <span id="sched-doc-phone">phone</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="modal-close" onclick="closeAdminScheduleModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div class="doc-sched-body">
+                <div class="schedule-layout">
+
+                    <!-- Calendar Column -->
+                    <div class="card calendar-card">
+                        <div class="calendar-header">
+                            <h3 class="calendar-month" id="schedule-month-display">Month, Year</h3>
+                            <div class="calendar-nav-btns">
+                                <button type="button" class="btn btn-icon btn-outline" onclick="changeScheduleMonth(-1)">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button type="button" class="btn btn-icon btn-outline" onclick="changeScheduleMonth(1)">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="calendar-grid" id="schedule-calendar-body"></div>
+                    </div>
+
+                    <!-- Editor Column -->
+                    <div id="editor-section" class="editor-section">
+
+                        <!-- Editor Header -->
+                        <div class="editor-header-row">
+                            <div class="editor-header-left">
+                                <h3><i class="fas fa-sliders-h text-primary"></i> Set Schedule</h3>
+                                <div class="selected-date-badge" id="selected-date-badge">Date</div>
+                            </div>
+
+                            <div class="editor-header-right">
+                                <button type="button" class="btn btn-primary btn-sm" onclick="openSlotModal()">
+                                    <i class="fas fa-plus"></i> Add Slot
+                                </button>
+                                <button type="button" id="block-btn" class="btn btn-danger btn-sm" onclick="markBlockDay()">
+                                    <i class="fas fa-ban"></i> Block Day
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Main Content -->
+                        <div id="editor-main-content">
+                            <div class="table-container mb-4">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Branch</th>
+                                            <th>Slots</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="schedule-table-body">
+                                        <!-- Populated via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Block Content -->
+                        <div id="editor-block-content" class="leave-banner hidden">
+                            <i class="fas fa-ban"></i>
+                            <h3>Day Blocked</h3>
+                            <p>All schedules canceled and day blocked.</p>
+                        </div>
+
+                        <!-- Action Buttons (Dirty state) -->
+                        <div class="flex justify-end gap-2 mt-4 hidden" id="action-buttons">
+                            <button type="button" class="btn btn-outline" onclick="discardScheduleChanges()">Discard</button>
+                            <button type="button" class="btn btn-success" onclick="saveSchedule()"><i class="fas fa-save"></i> Save Schedule</button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script>
+                /* ---------- State (Mock data for standalone testing) ---------- */
+                const TODAY = new Date();
+                TODAY.setHours(0, 0, 0, 0);
+                const TODAY_STR = `${TODAY.getFullYear()}-${String(TODAY.getMonth() + 1).padStart(2, '0')}-${String(TODAY.getDate()).padStart(2, '0')}`;
+
+                let currentScheduleDate = new Date();
+                let selectedDateStr = TODAY_STR;
+                let activeDoctorId = 'D001'; // Mock ID
+                let adminScheduleDB = {}; // Populated via DB later
+
+                /* ---------- Modal Open/Close ---------- */
+                function openModal(id)  { const el = document.getElementById(id); if (el) el.classList.add('active'); }
+                function closeModal(id) { const el = document.getElementById(id); if (el) el.classList.remove('active'); }
+
+                function closeAdminScheduleModal() { closeModal('modal-doctor-schedule'); }
+
+                document.querySelectorAll('.modal-overlay').forEach(m => {
+                    m.addEventListener('click', e => { if (e.target === m) m.classList.remove('active'); });
+                });
+                document.addEventListener('keydown', e => {
+                    if (e.key === 'Escape') {
+                        document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
+                    }
+                });
+
+                /* ---------- Calendar Logic ---------- */
+                function renderScheduleCalendar() {
+                    const year = currentScheduleDate.getFullYear();
+                    const month = currentScheduleDate.getMonth();
+                    const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+                    document.getElementById('schedule-month-display').innerText = `${monthNames[month]}, ${year}`;
+
+                    const daysInMonth = new Date(year, month + 1, 0).getDate();
+                    const grid = document.getElementById('schedule-calendar-body');
+
+                    // Using inline style here to force override global CSS grid settings if necessary
+                    grid.style.display = 'grid';
+                    grid.style.gridTemplateColumns = 'repeat(7, 1fr)';
+
+                    const docSchedule = adminScheduleDB[activeDoctorId] || {};
+
+                    let html = '';
+                    for (let i = 1; i <= daysInMonth; i++) {
+                        const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+                        const dayObj = new Date(year, month, i);
+                        const dayShort = dayObj.toLocaleDateString('en-US', { weekday: 'short' });
+                        const data = docSchedule[dateStr];
+                        const isSelected = selectedDateStr === dateStr;
+
+                        let statusClass = 'tile-gray';
+                        if (dateStr === TODAY_STR) {
+                            statusClass = 'tile-blue';
+                        } else if (dayObj < TODAY) {
+                            statusClass = 'tile-past';
+                        } else if (data) {
+                            if (data.status === 'blocked') {
+                                statusClass = 'tile-red';
+                            } else if (data.status === 'available' && Object.keys(data.branches || {}).length > 0) {
+                                statusClass = 'tile-green';
+                            }
+                        }
+
+                        if (isSelected) statusClass += ' tile-selected';
+
+                        html += `<div class="date-tile ${statusClass}" onclick="selectDate('${dateStr}')">
+                                    ${i < 10 ? '0' + i : i}<span>${dayShort}</span>
+                                 </div>`;
+                    }
+                    grid.innerHTML = html;
+                }
+
+                function changeScheduleMonth(offset) {
+                    currentScheduleDate.setMonth(currentScheduleDate.getMonth() + offset);
+                    renderScheduleCalendar();
+                }
+
+                function selectDate(dateStr) {
+                    selectedDateStr = dateStr;
+                    document.getElementById('selected-date-badge').innerText = dateStr;
+                    renderScheduleCalendar();
+                    // Add logic to load slots for this date here
+                }
+
+                /* ---------- Stubs for UI buttons ---------- */
+                function openSlotModal() { console.log('Open slot modal'); }
+                function markBlockDay() { console.log('Block day'); }
+                function discardScheduleChanges() { console.log('Discard'); }
+                function saveSchedule() { console.log('Save'); }
+
+                /* ---------- Init ---------- */
+                window.addEventListener('DOMContentLoaded', () => {
+                    renderScheduleCalendar();
+                    openModal('modal-doctor-schedule');
+                });
+    </script>
+</body>
+</html>
+

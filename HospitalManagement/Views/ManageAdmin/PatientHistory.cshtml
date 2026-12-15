@@ -1,0 +1,80 @@
+﻿@{
+    ViewBag.Title = "PatientHistory";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient History</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="~/Content/CSS/PatientHistory.css">
+</head>
+<body>
+
+    <!-- Patient History Modal -->
+    <div class="modal-overlay" id="modal-patient-history">
+        <div class="modal-content">
+
+            <!-- Header -->
+            <div class="history-header">
+                <h3>
+                    <i class="fas fa-history"></i> Patient History
+                </h3>
+                <button type="button" class="modal-close" onclick="closeModal('modal-patient-history')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Patient Info Banner (Will be populated via JS) -->
+            <div class="history-patient-info">
+                <div class="patient-avatar" id="ph-avatar"></div>
+
+                <div class="history-patient-details">
+                    <div class="patient-name" id="ph-name"></div>
+                    <div class="patient-id" id="ph-id"></div>
+                </div>
+
+                <div class="history-contact">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span id="ph-phone"></span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span id="ph-email"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History List (Will be populated via JS) -->
+            <div id="ph-history-list" class="history-list">
+                <!-- JS will inject cards here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script>
+                function openModal(id)  { const el = document.getElementById(id); if (el) el.classList.add('active'); }
+                function closeModal(id) { const el = document.getElementById(id); if (el) el.classList.remove('active'); }
+
+                document.querySelectorAll('.modal-overlay').forEach(m => {
+                    m.addEventListener('click', e => { if (e.target === m) m.classList.remove('active'); });
+                });
+                document.addEventListener('keydown', e => {
+                    if (e.key === 'Escape') {
+                        document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
+                    }
+                });
+
+                // Show modal on load (for testing)
+                window.addEventListener('DOMContentLoaded', () => {
+                    openModal('modal-patient-history');
+                });
+    </script>
+</body>
+</html>

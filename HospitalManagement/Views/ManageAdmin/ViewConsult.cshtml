@@ -1,0 +1,180 @@
+﻿@{
+    ViewBag.Title = "ViewConsult";
+}
+
+@Styles.Render("~/Content/CSS/ViewConsult.css")
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Consult</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- View Consultation Modal -->
+    <div class="modal-overlay" id="modal-consult-new">
+        <div class="modal-content">
+            <!-- Header -->
+            <div class="consultation-header">
+                <h3>
+                    <i class="fas fa-check-circle"></i> View Consultation
+                </h3>
+                <button class="modal-close consultation-close" onclick="closeModal('modal-consult-new')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div class="consultation-body">
+
+                <!-- Two-column area -->
+                <div class="consultation-columns">
+
+                    <!-- Patient Details -->
+                    <div class="consultation-section section-patient">
+                        <h4>
+                            <i class="fas fa-user-circle"></i> Patient Details
+                        </h4>
+                        <div class="consultation-grid">
+                            <div>
+                                <label class="form-label">Full Name</label>
+                                <input type="text" id="c-name" class="form-control readonly-input" readonly>
+                            </div>
+                            <div>
+                                <label class="form-label">Age</label>
+                                <input type="text" id="c-age" class="form-control readonly-input" readonly>
+                            </div>
+                            <div>
+                                <label class="form-label">Gender</label>
+                                <input type="text" id="c-gender" class="form-control readonly-input" readonly>
+                            </div>
+                            <div>
+                                <label class="form-label">DOB</label>
+                                <input type="text" id="c-dob" class="form-control readonly-input" readonly>
+                            </div>
+                            <div>
+                                <label class="form-label">Phone</label>
+                                <input type="text" id="c-phone" class="form-control readonly-input" readonly>
+                            </div>
+                            <div>
+                                <label class="form-label">Email</label>
+                                <input type="text" id="c-email" class="form-control readonly-input" readonly>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vital Signs -->
+                    <div class="consultation-section section-vitals">
+                        <h4>
+                            <i class="fas fa-heartbeat"></i> Vital Signs
+                        </h4>
+                        <div class="consultation-grid">
+                            <div>
+                                <label class="form-label">Height</label>
+                                <div class="input-suffix">
+                                    <input type="text" id="c-height" class="form-control vitals-input">
+                                    <span>cm</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="form-label">Weight</label>
+                                <div class="input-suffix">
+                                    <input type="text" id="c-weight" class="form-control vitals-input">
+                                    <span>kg</span>
+                                </div>
+                            </div>
+                            <div class="bp-row">
+                                <label class="form-label">Blood Pressure</label>
+                                <div class="bp-inputs">
+                                    <input type="text" id="c-bp-high" class="form-control vitals-input" placeholder="Systolic">
+                                    <span class="bp-divider">/</span>
+                                    <input type="text" id="c-bp-low" class="form-control vitals-input" placeholder="Diastolic">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Doctor's Notes -->
+                <div class="consultation-notes">
+                    <label class="form-label notes-label">
+                        <i class="fas fa-pen-fancy"></i> Doctor's Notes
+                    </label>
+                    <textarea class="form-control" id="c-note"></textarea>
+                </div>
+
+                <!-- Footer buttons -->
+                <div class="consultation-footer">
+                    <button class="btn btn-cancel" onclick="discardViewChanges()">
+                        Discard Changes
+                    </button>
+                    <button class="btn btn-save" onclick="saveViewChanges()">
+                        Save Changes
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Inline JS — no external file needed -->
+    <script>
+            /* ---------- Generic modal open/close ---------- */
+            function openModal(id) {
+                var el = document.getElementById(id);
+                if (el) el.classList.add('active');
+            }
+
+            function closeModal(id) {
+                var el = document.getElementById(id);
+                if (el) el.classList.remove('active');
+            }
+
+            /* ---------- Overlay click + Esc to close ---------- */
+            (function () {
+                var modal = document.getElementById('modal-consult-new');
+                if (!modal) return;
+
+                modal.addEventListener('click', function (e) {
+                    if (e.target === modal) closeModal('modal-consult-new');
+                });
+
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape' && modal.classList.contains('active')) {
+                        closeModal('modal-consult-new');
+                    }
+                });
+            })();
+
+            /* ---------- Demo stubs (replace with your real logic) ---------- */
+            function saveViewChanges() {
+                // TODO: read values from #c-height, #c-weight, #c-bp-high, #c-bp-low, #c-note
+                // and persist them.
+                console.log('Saved:', {
+                    height:  document.getElementById('c-height').value,
+                    weight:  document.getElementById('c-weight').value,
+                    bpHigh:  document.getElementById('c-bp-high').value,
+                    bpLow:   document.getElementById('c-bp-low').value,
+                    note:    document.getElementById('c-note').value
+                });
+                closeModal('modal-consult-new');
+            }
+
+            function discardViewChanges() {
+                // TODO: re-fetch the record and re-populate the fields if needed
+                closeModal('modal-consult-new');
+            }
+
+            /* ---------- Optional: auto-open for testing (remove later) ---------- */
+            window.addEventListener('DOMContentLoaded', function () {
+                openModal('modal-consult-new');
+            });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,385 @@
+﻿/* =========================================================
+   SET BRANCH SCHEDULE MODAL — SCOPED STYLES
+   ========================================================= */
+
+/* ---------- Variables ---------- */
+#modal-branch-schedule {
+    --primary: #6366f1;
+    --primary-light: #e0e7ff;
+    --primary-gradient: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+    --border: #e2e8f0;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+    /* ---------- 1. Overlay ---------- */
+    #modal-branch-schedule.modal-overlay {
+        position: fixed !important;
+        inset: 0 !important;
+        display: none;
+        justify-content: center !important;
+        align-items: center !important;
+        padding: 20px !important;
+        background: rgba(15, 23, 42, 0.6) !important;
+        backdrop-filter: blur(8px) !important;
+        z-index: 9999 !important;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+        #modal-branch-schedule.modal-overlay.active {
+            display: flex !important;
+            opacity: 1;
+        }
+
+    /* ---------- 2. Modal Box ---------- */
+    #modal-branch-schedule .modal-content {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 95% !important;
+        max-width: 950px !important;
+        max-height: 90vh !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        background: #ffffff !important;
+        border-radius: 16px !important;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3) !important;
+        transform: scale(0.95) translateY(20px);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    #modal-branch-schedule.modal-overlay.active .modal-content {
+        transform: scale(1) translateY(0);
+    }
+
+    /* ---------- 3. Header ---------- */
+    #modal-branch-schedule .branch-sched-header {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        flex-shrink: 0 !important;
+        padding: 20px 24px !important;
+        background: var(--primary-gradient) !important;
+        color: #ffffff !important;
+    }
+
+    #modal-branch-schedule .branch-sched-header-left {
+        display: flex !important;
+        align-items: center !important;
+        gap: 16px !important;
+        flex-wrap: wrap !important;
+    }
+
+    #modal-branch-schedule .branch-sched-header h3 {
+        font-size: 22px !important;
+        font-weight: 800 !important;
+        margin: 0 !important;
+        color: #ffffff !important;
+    }
+
+    #modal-branch-schedule .branch-tag {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        background: rgba(255, 255, 255, 0.2) !important;
+        color: #ffffff !important;
+        border: 1px solid rgba(255, 255, 255, 0.4) !important;
+        padding: 8px 16px !important;
+        border-radius: 8px !important;
+        font-size: 14px !important;
+        font-weight: 800 !important;
+    }
+
+    #modal-branch-schedule .branch-id {
+        font-size: 13px !important;
+        font-weight: 800 !important;
+        opacity: 0.8 !important;
+        color: #ffffff !important;
+    }
+
+    #modal-branch-schedule .modal-close {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        width: 36px !important;
+        height: 36px !important;
+        border: none !important;
+        border-radius: 50% !important;
+        color: #ffffff !important;
+        background: rgba(255, 255, 255, 0.2) !important;
+        font-size: 18px !important;
+        cursor: pointer !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        transition: all 0.3s ease !important;
+    }
+
+        #modal-branch-schedule .modal-close:hover {
+            background: rgba(255, 255, 255, 0.35) !important;
+            transform: rotate(90deg) !important;
+        }
+
+    /* ---------- 4. Body ---------- */
+    #modal-branch-schedule .branch-sched-body {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 24px !important;
+        flex: 1 !important;
+        min-height: 0 !important;
+        padding: 24px !important;
+        overflow-y: auto !important;
+        background: #f8fafc !important;
+    }
+
+    /* ---------- 5. Sections & Cards ---------- */
+    #modal-branch-schedule .sched-section h4 {
+        font-size: 15px !important;
+        font-weight: 800 !important;
+        margin: 0 0 16px 0 !important;
+        color: var(--text-main) !important;
+    }
+
+    #modal-branch-schedule .sched-grid-3 {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr 1fr !important;
+        gap: 16px !important;
+    }
+
+    #modal-branch-schedule .sched-grid-2 {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 16px !important;
+    }
+
+    #modal-branch-schedule .sched-card {
+        background: #ffffff !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 12px !important;
+        padding: 16px !important;
+        box-shadow: var(--shadow-sm) !important;
+    }
+
+    #modal-branch-schedule .sched-card-header {
+        display: flex !important;
+        align-items: center !important;
+        gap: 12px !important;
+        padding-bottom: 15px !important;
+    }
+
+        #modal-branch-schedule .sched-card-header i {
+            color: #94a3b8 !important;
+        }
+
+        #modal-branch-schedule .sched-card-header label {
+            font-size: 12px !important;
+            font-weight: 800 !important;
+            color: var(--text-muted) !important;
+            text-transform: uppercase !important;
+        }
+
+    /* ---------- 6. Input Rows ---------- */
+    #modal-branch-schedule .time-input-row {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr 70px !important;
+        gap: 8px !important;
+    }
+
+    #modal-branch-schedule .duration-input-row {
+        display: flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+    }
+
+        #modal-branch-schedule .duration-input-row span {
+            font-size: 13px !important;
+            font-weight: 800 !important;
+            color: var(--text-muted) !important;
+        }
+
+    #modal-branch-schedule .time-input-row-small {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr 60px !important;
+        gap: 4px !important;
+    }
+
+    /* Base Time Box Input */
+    #modal-branch-schedule .time-box {
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 10px 0 !important;
+        color: var(--text-main) !important;
+        background: #f8fafc !important;
+        border: 2px solid var(--border) !important;
+        border-radius: 8px !important;
+        outline: none !important;
+        font-size: 15px !important;
+        font-weight: 800 !important;
+        text-align: center !important;
+        font-family: inherit !important;
+        transition: all 0.2s ease !important;
+    }
+
+        #modal-branch-schedule .time-box:focus {
+            background: #ffffff !important;
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 0 3px var(--primary-light) !important;
+        }
+
+    /* ---------- 7. Break Config ---------- */
+    #modal-branch-schedule .break-header {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        margin-bottom: 12px !important;
+    }
+
+    #modal-branch-schedule .break-title {
+        display: flex !important;
+        align-items: center !important;
+        gap: 12px !important;
+        padding-bottom: 15px !important;
+    }
+
+        #modal-branch-schedule .break-title i {
+            color: #94a3b8 !important;
+        }
+
+        #modal-branch-schedule .break-title label {
+            font-size: 12px !important;
+            font-weight: 800 !important;
+            color: var(--text-muted) !important;
+            text-transform: uppercase !important;
+            margin: 0 !important;
+        }
+
+    #modal-branch-schedule .break-toggle {
+        width: 18px !important;
+        height: 18px !important;
+        accent-color: var(--primary) !important;
+        cursor: pointer !important;
+    }
+
+    #modal-branch-schedule .break-inputs-enabled {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 12px !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        transition: all 0.2s ease !important;
+    }
+
+    #modal-branch-schedule .break-inputs-disabled {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 12px !important;
+        opacity: 0.5 !important;
+        pointer-events: none !important;
+        transition: all 0.2s ease !important;
+    }
+
+    #modal-branch-schedule .break-col span {
+        font-size: 11px !important;
+        font-weight: 700 !important;
+        color: var(--text-muted) !important;
+        display: block !important;
+        margin-bottom: 4px !important;
+    }
+
+    /* ---------- 8. Slots Section ---------- */
+    #modal-branch-schedule .sched-slots-card {
+        background: #ffffff !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 12px !important;
+        padding: 20px !important;
+        box-shadow: var(--shadow-sm) !important;
+    }
+
+    #modal-branch-schedule .slots-header-row {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        margin-bottom: 16px !important;
+    }
+
+    #modal-branch-schedule .slots-title {
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+        margin-bottom: 6px !important;
+    }
+
+        #modal-branch-schedule .slots-title i {
+            color: var(--primary) !important;
+            font-size: 16px !important;
+        }
+
+        #modal-branch-schedule .slots-title h4 {
+            font-size: 16px !important;
+            font-weight: 800 !important;
+            margin: 0 !important;
+            color: var(--text-main) !important;
+        }
+
+    #modal-branch-schedule .slots-info {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 7px !important;
+        font-size: 12px !important;
+        font-weight: 700 !important;
+        color: #dc2626 !important;
+        background: #fef2f2 !important;
+        padding: 7px 12px !important;
+        border-radius: 6px !important;
+        margin: 5px 0 0 0 !important;
+        border: 1px solid #fecaca !important;
+    }
+
+    #modal-branch-schedule .btn-save-schedule {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+        padding: 10px 24px !important;
+        color: #ffffff !important;
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+        border: none !important;
+        border-radius: 8px !important;
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3) !important;
+        font-size: 14px !important;
+        font-weight: 800 !important;
+        cursor: pointer !important;
+        transition: all 0.2s ease !important;
+    }
+
+        #modal-branch-schedule .btn-save-schedule:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4) !important;
+        }
+
+    #modal-branch-schedule .slots-grid-container {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)) !important;
+        gap: 12px !important;
+    }
+
+/* ---------- 9. Responsive ---------- */
+@media (max-width: 900px) {
+    #modal-branch-schedule .sched-grid-3 {
+        grid-template-columns: 1fr 1fr !important;
+    }
+}
+
+@media (max-width: 600px) {
+    #modal-branch-schedule .sched-grid-3,
+    #modal-branch-schedule .sched-grid-2 {
+        grid-template-columns: 1fr !important;
+    }
+
+    #modal-branch-schedule .slots-header-row {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 16px !important;
+    }
+}

@@ -1,0 +1,157 @@
+﻿@{
+    ViewBag.Title = "AddDoctor";
+}
+
+@Styles.Render("~/Content/CSS/AddDoctor.css")
+@Scripts.Render("~/Scripts/JS/AddDoctor.js")
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Doctor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Add Doctor Modal -->
+    <div class="modal-overlay" id="modal-add-doctor">
+
+        <div class="modal-content add-doctor-modal">
+
+            <!-- Header -->
+            <div class="add-doctor-header">
+                <h3>
+                    <i class="fas fa-user-plus text-primary"></i>
+                    Add New Doctor
+                </h3>
+
+                <button type="button" class="modal-close" onclick="closeModal('modal-add-doctor')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="add-doctor-body">
+
+                <!-- Left Column: Doctor Information -->
+                <div class="add-doctor-column">
+
+                    <div class="add-doctor-section">
+
+                        <label class="form-label">Doctor Information</label>
+
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-user"></i>
+                            <input type="text"
+                                   id="add-doc-name"
+                                   class="form-control"
+                                   placeholder="Full Name">
+                        </div>
+
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-stethoscope"></i>
+                            <input type="text"
+                                   id="add-doc-specialty"
+                                   class="form-control"
+                                   placeholder="Specialty">
+                        </div>
+
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-graduation-cap"></i>
+                            <input type="text"
+                                   id="add-doc-qual"
+                                   class="form-control"
+                                   placeholder="Qualification">
+                        </div>
+
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-venus-mars"></i>
+                            <select id="add-pat-gender" class="form-control">
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-calendar-alt"></i>
+                            <input type="date" id="add-pat-dob">
+                        </div>
+
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <input type="text"
+                                   id="add-pat-address"
+                                   class="form-control"
+                                   placeholder="Address">
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Right Column: Contact and Password -->
+                <div class="add-doctor-column">
+
+                    <!-- Contact Information -->
+                    <div class="add-doctor-section">
+
+                        <label class="form-label">Email & Phone</label>
+
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email"
+                                   id="add-doc-email"
+                                   class="form-control"
+                                   placeholder="Email">
+                        </div>
+
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-phone"></i>
+                            <input type="text"
+                                   id="add-doc-phone"
+                                   class="form-control"
+                                   placeholder="Phone">
+                        </div>
+
+                    </div>
+
+                    <!-- Password Information -->
+                    <div class="add-doctor-section">
+
+                        <label class="form-label">Password</label>
+
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-key"></i>
+                            <input type="password"
+                                   id="add-doc-password"
+                                   class="form-control"
+                                   placeholder="New Password">
+                        </div>
+
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-check-double"></i>
+                            <input type="password"
+                                   id="add-doc-confirm-password"
+                                   class="form-control"
+                                   placeholder="Confirm Password">
+                        </div>
+
+                    </div>
+
+                    <!-- Save Button -->
+                    <button type="button"
+                            class="btn btn-primary add-doctor-save"
+                            onclick="saveDoctor()">
+                        <i class="fas fa-save"></i>
+                        Save Doctor
+                    </button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

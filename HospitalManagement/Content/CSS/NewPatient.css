@@ -1,0 +1,289 @@
+﻿/* =========================================================
+   NEW PATIENT MODAL — SCOPED STYLES
+   ========================================================= */
+
+/* ---------- Variables ---------- */
+#modal-new-patient {
+    --primary: #3b82f6;
+    --primary-light: #dbeafe;
+    --primary-gradient: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    --border: #e2e8f0;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+}
+
+    /* ---------- 1. Overlay ---------- */
+    #modal-new-patient.modal-overlay {
+        position: fixed !important;
+        inset: 0 !important;
+        display: none;
+        justify-content: center !important;
+        align-items: center !important;
+        padding: 20px !important;
+        background: rgba(15, 23, 42, 0.6) !important;
+        backdrop-filter: blur(8px) !important;
+        z-index: 9999 !important;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+        #modal-new-patient.modal-overlay.active {
+            display: flex !important;
+            opacity: 1;
+        }
+
+    /* ---------- 2. Modal Box ---------- */
+    #modal-new-patient .modal-content {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        max-width: 700px !important;
+        max-height: 90vh !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        background: #ffffff !important;
+        border-radius: 20px !important;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3) !important;
+        transform: scale(0.95) translateY(20px);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    #modal-new-patient.modal-overlay.active .modal-content {
+        transform: scale(1) translateY(0);
+    }
+
+    /* ---------- 3. Header ---------- */
+    #modal-new-patient .new-patient-header {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        flex-shrink: 0 !important;
+        padding: 18px 28px !important;
+        background: var(--primary-gradient) !important;
+        color: #ffffff !important;
+    }
+
+        #modal-new-patient .new-patient-header h3 {
+            display: flex !important;
+            align-items: center !important;
+            gap: 12px !important;
+            margin: 0 !important;
+            color: #ffffff !important;
+            font-size: 22px !important;
+            font-weight: 800 !important;
+            letter-spacing: -0.5px !important;
+        }
+
+            #modal-new-patient .new-patient-header h3 i {
+                font-size: 20px !important;
+            }
+
+    #modal-new-patient .modal-close {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        width: 32px !important;
+        height: 32px !important;
+        border: none !important;
+        border-radius: 50% !important;
+        color: #ffffff !important;
+        background: rgba(255, 255, 255, 0.2) !important;
+        font-size: 16px !important;
+        cursor: pointer !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        transition: all 0.3s ease !important;
+    }
+
+        #modal-new-patient .modal-close:hover {
+            background: rgba(255, 255, 255, 0.35) !important;
+            transform: rotate(90deg) !important;
+        }
+
+    /* ---------- 4. Body ---------- */
+    #modal-new-patient .new-patient-body {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 20px !important;
+        flex: 1 !important;
+        min-height: 0 !important;
+        padding: 24px 28px !important;
+        overflow-y: auto !important;
+        background: #f8fafc !important;
+    }
+
+    /* ---------- 5. Context Bar (Doctor/Slot info) ---------- */
+    #modal-new-patient .new-patient-context {
+        display: grid !important;
+        grid-template-columns: repeat(5, 1fr) !important;
+        gap: 12px !important;
+        padding: 16px !important;
+        background: #f1f5f9 !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 12px !important;
+        cursor: not-allowed !important;
+    }
+
+    #modal-new-patient .context-item {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 4px !important;
+        min-width: 0 !important;
+    }
+
+        #modal-new-patient .context-item span {
+            font-size: 11px !important;
+            font-weight: 800 !important;
+            color: #64748b !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.4px !important;
+        }
+
+        #modal-new-patient .context-item strong {
+            font-size: 14px !important;
+            color: #1e293b !important;
+            font-weight: 700 !important;
+            white-space: nowrap !important;
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+        }
+
+    #modal-new-patient #np-time {
+        font-size: 13px !important;
+    }
+
+    /* ---------- 6. Form Card ---------- */
+    #modal-new-patient .new-patient-form-card {
+        display: flex !important;
+        flex-direction: column !important;
+        background: #ffffff !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 12px !important;
+        padding: 20px !important;
+    }
+
+    #modal-new-patient .form-card-header {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        margin-bottom: 16px !important;
+        border-bottom: 2px solid #f1f5f9 !important;
+        padding-bottom: 12px !important;
+    }
+
+        #modal-new-patient .form-card-header h4 {
+            display: flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+            margin: 0 !important;
+            color: var(--primary) !important;
+            font-size: 14px !important;
+            font-weight: 800 !important;
+        }
+
+    /* Register Button */
+    #modal-new-patient .btn-register {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        background: var(--primary-gradient) !important;
+        color: #ffffff !important;
+        border: none !important;
+        padding: 8px 20px !important;
+        border-radius: 8px !important;
+        font-weight: 700 !important;
+        font-size: 13px !important;
+        cursor: pointer !important;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3) !important;
+        transition: all 0.3s ease !important;
+    }
+
+        #modal-new-patient .btn-register:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 6px 15px rgba(37, 99, 235, 0.4) !important;
+        }
+
+    /* ---------- 7. Grid & Inputs ---------- */
+    #modal-new-patient .new-patient-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 16px !important;
+    }
+
+    #modal-new-patient .input-icon-wrapper {
+        position: relative !important;
+        width: 100% !important;
+    }
+
+        #modal-new-patient .input-icon-wrapper > i {
+            position: absolute !important;
+            top: 50% !important;
+            left: 16px !important;
+            z-index: 1 !important;
+            color: #94a3b8 !important;
+            font-size: 14px !important;
+            pointer-events: none !important;
+            transform: translateY(-50%) !important;
+        }
+
+    #modal-new-patient .form-control {
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 12px 16px 12px 40px !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 8px !important;
+        outline: none !important;
+        color: var(--text-main) !important;
+        background-color: #ffffff !important;
+        font-family: inherit !important;
+        font-size: 14px !important;
+        font-weight: 600 !important;
+        box-shadow: none !important;
+        transition: all 0.2s ease;
+    }
+
+        #modal-new-patient .form-control::placeholder {
+            color: #94a3b8 !important;
+            font-weight: 500 !important;
+        }
+
+        #modal-new-patient .form-control:focus {
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 0 4px var(--primary-light) !important;
+        }
+
+    #modal-new-patient select.form-control {
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        -moz-appearance: none !important;
+        background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2364748B%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E") !important;
+        background-repeat: no-repeat !important;
+        background-position: right 16px center !important;
+        background-size: 10px !important;
+        cursor: pointer !important;
+    }
+
+/* ---------- 8. Responsive ---------- */
+@media (max-width: 720px) {
+    #modal-new-patient .new-patient-context {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    #modal-new-patient .new-patient-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    #modal-new-patient .form-card-header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
+    }
+
+    #modal-new-patient .btn-register {
+        width: 100% !important;
+        justify-content: center !important;
+    }
+}

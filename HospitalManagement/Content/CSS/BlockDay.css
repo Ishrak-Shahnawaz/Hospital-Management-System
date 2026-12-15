@@ -1,0 +1,221 @@
+﻿
+/* =========================================================
+   BLOCK DAY MODAL
+   ========================================================= */
+
+/* ---------- Modal Overlay ---------- */
+
+#modal-block-day.modal-overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    z-index: 1000;
+    transition: opacity 0.3s ease;
+}
+
+    #modal-block-day.modal-overlay.active {
+        display: flex;
+        opacity: 1;
+    }
+
+/* ---------- Modal Container ---------- */
+
+#modal-block-day .block-day-modal {
+    width: 90%;
+    max-width: 650px;
+    max-height: 90vh;
+    padding: 0;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+    transform: scale(0.95) translateY(20px);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#modal-block-day.modal-overlay.active .block-day-modal {
+    transform: scale(1) translateY(0);
+}
+
+/* ---------- Header ---------- */
+
+.block-day-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 28px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+    .block-day-header h3 {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0;
+        color: #ffffff;
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+        .block-day-header h3 i {
+            font-size: 18px;
+        }
+
+    /* Close Button */
+
+    .block-day-header .modal-close {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 32px;
+        height: 32px;
+        border: none;
+        border-radius: 50%;
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.2);
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+        .block-day-header .modal-close:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: rotate(90deg);
+        }
+
+/* ---------- Modal Body ---------- */
+
+.block-day-body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px 28px;
+    background: #fffafb;
+}
+
+/* Warning Message */
+
+.block-day-warning {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid #fca5a5;
+    border-radius: 8px;
+    color: #b91c1c;
+    background: #fee2e2;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+    .block-day-warning i {
+        color: #dc2626;
+        font-size: 20px;
+    }
+
+/* Confirmation Text */
+
+.block-day-confirmation {
+    margin-top: 8px;
+    color: #b91c1c;
+    font-size: 18px;
+    font-weight: 800;
+    text-align: center;
+}
+
+/* ---------- Footer / Action Buttons ---------- */
+
+.block-day-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+/* Common Button Styles */
+
+#modal-block-day .btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Cancel Button */
+
+#modal-block-day .btn-outline {
+    color: #475569;
+    background: #ffffff;
+    border-color: #cbd5e1;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+    #modal-block-day .btn-outline:hover {
+        color: #0f172a;
+        background: #f8fafc;
+        border-color: #94a3b8;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+/* Confirm Button */
+
+#modal-block-day .block-day-proceed {
+    padding: 10px 24px;
+    border: none;
+    color: #ffffff;
+    background: #ef4444;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+}
+
+    #modal-block-day .block-day-proceed:hover {
+        background: #dc2626;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4);
+    }
+
+/* ---------- Responsive Design ---------- */
+
+@media (max-width: 600px) {
+
+    #modal-block-day .block-day-modal {
+        width: 95%;
+        max-width: 95%;
+    }
+
+    .block-day-header {
+        padding: 16px 20px;
+    }
+
+        .block-day-header h3 {
+            font-size: 17px;
+        }
+
+    .block-day-body {
+        padding: 20px;
+    }
+
+    .block-day-actions {
+        justify-content: stretch;
+    }
+
+    #modal-block-day .btn {
+        flex: 1;
+        padding: 10px 14px;
+    }
+}
