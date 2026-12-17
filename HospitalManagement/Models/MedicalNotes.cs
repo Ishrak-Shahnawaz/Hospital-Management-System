@@ -15,7 +15,7 @@ namespace HospitalManagement.Models
         public int doctor_id { get; set; }
 
         [Required]
-        [Column(TypeName = "nvarchar")]
+        [Column(TypeName = "nvarchar(max)")]
         public string doctor_notes { get; set; }
 
         public DateTime created_at { get; set; } = DateTime.Now;

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -7,6 +8,11 @@ namespace HospitalManagement.Models
     [Table("Schedule")]
     public class Schedule
     {
+        public Schedule()
+        {
+            Appointments = new HashSet<Appointment>();
+        }
+
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int schedule_id { get; set; }
@@ -39,6 +45,6 @@ namespace HospitalManagement.Models
         [ForeignKey("branch_id")]
         public virtual Branch Branch { get; set; }
 
-        public virtual Appointment Appointment { get; set; }
+        public virtual ICollection<Appointment> Appointments { get; set; }
     }
 }

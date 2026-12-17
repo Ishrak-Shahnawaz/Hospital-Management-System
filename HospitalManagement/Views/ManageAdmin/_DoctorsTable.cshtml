@@ -1,0 +1,94 @@
+@{
+    var doctors = (IEnumerable<dynamic>)ViewBag.Doctors;
+    int docPage = ViewBag.DocPage ?? 1;
+    int totalDocPages = ViewBag.TotalDocPages ?? 0;
+}
+
+<div class="table-container">
+    <table class="doctors-table">
+        <thead>
+            <tr>
+                <th class="th-doc-info">Doctor Info</th>
+                <th class="th-specialty">Specialty</th>
+                <th class="th-contact">Contact</th>
+                <th class="th-status">Status</th>
+                <th class="th-actions">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (doctors != null && doctors.Any())
+            {
+                foreach (var d in doctors)
+                {
+                    var initials = d.doctor_name.Replace("Dr. ", "").Substring(0, 2).ToUpper();
+                    var isActive = d.doctor_status == "active";
+                    <tr>
+                        <td>
+                            <div class="patient-cell-new">
+                                <div class="patient-avatar">@initials</div>
+                                <div class="patient-info">
+                                    <span class="patient-name">@d.doctor_name</span>
+                                    <span class="patient-id">ID: @d.doctor_id</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="badge badge-available">@d.doctor_specialty</span></td>
+                        <td>
+                            <div class="contact-line"><i class="far fa-envelope"></i> @d.doctor_email</div>
+                            <div class="contact-line"><i class="fas fa-phone"></i> @(d.doctor_phone_number ?? "N/A")</div>
+                        </td>
+                        <td class="text-center">
+                            <span class="status-badge @(isActive ? "status-active" : "status-disabled")">
+                                <i class="fas @(isActive ? "fa-check-circle" : "fa-times-circle")"></i>
+                                @(isActive ? "Active" : "Disabled")
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            <div class="action-cell">
+                                @if (isActive)
+                                {
+                                    <a class="btn-set-schedule" href="@Url.Action("DoctorSchedule", "ManageAdmin", new { id = d.doctor_id })">
+                                        <i class="fas fa-clock"></i> Schedule
+                                    </a>
+                                    <a class="btn-reactivate" href="javascript:void(0);" onclick="openPartialModal('/ManageAdmin/DoctorProfile?id=@d.doctor_id', 'modal-doctor-profile')">
+                                        <i class="fas fa-user-md"></i> Profile
+                                    </a>
+                                    <a class="btn-disable" href="javascript:void(0);" onclick="toggleDoctor(@d.doctor_id, @docPage)">
+                                        <i class="fas fa-ban"></i> Disable
+                                    </a>
+                                }
+                                else
+                                {
+                                    <a class="btn-reactivate" href="javascript:void(0);" onclick="toggleDoctor(@d.doctor_id, @docPage)">
+                                        <i class="fas fa-undo"></i> Reactivate
+                                    </a>
+                                    <a class="btn-delete" href="@Url.Action("DeleteDoctor", "ManageAdmin", new { id = d.doctor_id })">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </a>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr><td colspan="5" style="text-align:center;padding:30px;color:#94a3b8;">No doctors found.</td></tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="pagination-bar">
+        <span class="page-info">Page @docPage of @(totalDocPages == 0 ? 1 : totalDocPages)</span>
+        <div class="pagination-buttons">
+            <button class="page-btn" @(docPage <= 1 ? "disabled" : "")
+                    onclick="reloadDoctorsTable(@(docPage - 1))">
+                <i class="fas fa-chevron-left"></i> Prev
+            </button>
+            <button class="page-btn" @(docPage >= totalDocPages ? "disabled" : "")
+                    onclick="reloadDoctorsTable(@(docPage + 1))">
+                Next <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+</div>

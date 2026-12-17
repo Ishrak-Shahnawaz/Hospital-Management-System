@@ -1,5 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.5.2\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.2\build\EntityFramework.props')" />
   <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -45,9 +46,16 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.2\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.2\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System" />
     <Reference Include="System.Data" />
+    <Reference Include="System.Data.Entity" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Web.DynamicData" />
     <Reference Include="System.Web.Entity" />
@@ -120,6 +128,7 @@
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
+    <None Include="Views\ManageAdmin\DoctorProfile.cshtml" />
     <Content Include="Content\CSS\AddBranch.css" />
     <Content Include="Content\CSS\AddDoctor.css" />
     <Content Include="Content\CSS\AddPatient.css" />
@@ -132,20 +141,41 @@
     <Content Include="Content\CSS\PatientHistory.css" />
     <Content Include="Content\CSS\PatientProfile.css" />
     <Content Include="Content\CSS\WalkinPatient.css" />
+    <Content Include="Content\CSS\DoctorProfile.css" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\ManageAdminController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202612150657571_InitialCreate.cs" />
+    <Compile Include="Migrations\202612150657571_InitialCreate.Designer.cs">
+      <DependentUpon>202612150657571_InitialCreate.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202612150917050_BranchAndDoctorDataEntry.cs" />
+    <Compile Include="Migrations\202612150917050_BranchAndDoctorDataEntry.Designer.cs">
+      <DependentUpon>202612150917050_BranchAndDoctorDataEntry.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202612170449095_Patient_data.cs" />
+    <Compile Include="Migrations\202612170449095_Patient_data.Designer.cs">
+      <DependentUpon>202612170449095_Patient_data.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202612170855169_New_Patient_Doctor_Data.cs" />
+    <Compile Include="Migrations\202612170855169_New_Patient_Doctor_Data.Designer.cs">
+      <DependentUpon>202612170855169_New_Patient_Doctor_Data.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\Appointment.cs" />
     <Compile Include="Models\Branch.cs" />
     <Compile Include="Models\BranchWorkingHours.cs" />
     <Compile Include="Models\Doctor.cs" />
+    <Compile Include="Models\HospitalDbContext.cs" />
     <Compile Include="Models\MedicalNotes.cs" />
     <Compile Include="Models\Patient.cs" />
     <Compile Include="Models\Schedule.cs" />
     <Compile Include="Models\Vital.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Content Include="Views\ManageAdmin\_DoctorsTable.cshtml" />
+    <Content Include="Views\ManageAdmin\_PatientsTable.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\bootstrap-grid.css" />
@@ -249,6 +279,20 @@
     <Content Include="Scripts\jquery-3.7.0.slim.min.map" />
     <Content Include="Scripts\jquery-3.7.0.min.map" />
   </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Migrations\202612150657571_InitialCreate.resx">
+      <DependentUpon>202612150657571_InitialCreate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202612150917050_BranchAndDoctorDataEntry.resx">
+      <DependentUpon>202612150917050_BranchAndDoctorDataEntry.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202612170449095_Patient_data.resx">
+      <DependentUpon>202612170449095_Patient_data.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202612170855169_New_Patient_Doctor_Data.resx">
+      <DependentUpon>202612170855169_New_Patient_Doctor_Data.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
@@ -288,5 +332,8 @@
       <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
     </PropertyGroup>
     <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.2\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.2\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.2\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.2\build\EntityFramework.targets'))" />
   </Target>
+  <Import Project="..\packages\EntityFramework.6.5.2\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.5.2\build\EntityFramework.targets')" />
 </Project>

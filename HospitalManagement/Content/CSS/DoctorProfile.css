@@ -1,0 +1,360 @@
+﻿/* =========================================================
+   DOCTOR PROFILE MODAL — BLUE / INDIGO THEME
+   ========================================================= */
+#modal-doctor-profile {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --primary-light: #e0e7ff;
+    --border: #e2e8f0;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+}
+
+    /* Overlay */
+    #modal-doctor-profile.modal-overlay {
+        position: fixed !important;
+        inset: 0 !important;
+        display: none;
+        justify-content: center !important;
+        align-items: center !important;
+        padding: 20px !important;
+        background: rgba(15, 23, 42, 0.6) !important;
+        backdrop-filter: blur(8px) !important;
+        z-index: 9999 !important;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+        #modal-doctor-profile.modal-overlay.active {
+            display: flex !important;
+            opacity: 1;
+        }
+
+    /* Modal Box */
+    #modal-doctor-profile .modal-content {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        max-width: 820px !important;
+        max-height: 90vh !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        background: #ffffff !important;
+        border-radius: 16px !important;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35) !important;
+        transform: scale(0.95) translateY(20px);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    #modal-doctor-profile.modal-overlay.active .modal-content {
+        transform: scale(1) translateY(0);
+    }
+
+    #modal-doctor-profile form {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+        margin: 0;
+    }
+
+    /* Header */
+    #modal-doctor-profile .profile-header {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        flex-shrink: 0 !important;
+        padding: 20px 24px !important;
+        background: #ffffff !important;
+        border-bottom: 1px solid var(--border) !important;
+    }
+
+    #modal-doctor-profile .profile-header-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    #modal-doctor-profile .profile-header h3 {
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+        margin: 0 !important;
+        color: var(--text-main) !important;
+        font-size: 20px !important;
+        font-weight: 800 !important;
+    }
+
+        #modal-doctor-profile .profile-header h3 i {
+            color: var(--primary) !important;
+            font-size: 18px !important;
+        }
+
+    #modal-doctor-profile .doctor-id-pill {
+        background: #eef2ff;
+        color: #4338ca;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 800;
+        border: 1px solid #c7d2fe;
+    }
+
+    #modal-doctor-profile .status-badge {
+        padding: 5px 12px;
+        font-weight: 800;
+        font-size: 11px;
+        border-radius: 50px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        text-transform: uppercase;
+    }
+
+    #modal-doctor-profile .status-active {
+        background: #d1fae5;
+        color: #047857;
+        border: 1px solid #a7f3d0;
+    }
+
+    #modal-doctor-profile .status-disabled {
+        background: #fee2e2;
+        color: #b91c1c;
+        border: 1px solid #fecaca;
+    }
+
+    #modal-doctor-profile .modal-close {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        width: 36px !important;
+        height: 36px !important;
+        border: none !important;
+        border-radius: 50% !important;
+        color: var(--text-muted) !important;
+        background: #f1f5f9 !important;
+        font-size: 16px !important;
+        cursor: pointer !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        transition: all 0.3s ease !important;
+    }
+
+        #modal-doctor-profile .modal-close:hover {
+            color: #ef4444 !important;
+            background: #fee2e2 !important;
+            transform: rotate(90deg) !important;
+        }
+
+    /* Body */
+    #modal-doctor-profile .profile-body {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 20px !important;
+        flex: 1 !important;
+        min-height: 0 !important;
+        padding: 24px !important;
+        overflow-y: auto !important;
+        background: #f8fafc !important;
+    }
+
+    /* Form Sections */
+    #modal-doctor-profile .form-section {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 14px !important;
+        padding: 20px !important;
+        background: #ffffff !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 12px !important;
+        flex: 1;
+        min-width: 0;
+    }
+
+    #modal-doctor-profile .section-title {
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--primary-dark);
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    #modal-doctor-profile .form-label {
+        display: block !important;
+        margin-bottom: 6px !important;
+        color: var(--primary-dark) !important;
+        font-size: 11px !important;
+        font-weight: 800 !important;
+        letter-spacing: 0.5px !important;
+        text-transform: uppercase !important;
+    }
+
+    /* Grids */
+    #modal-doctor-profile .form-grid-3 {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr 1fr !important;
+        gap: 14px !important;
+    }
+
+    #modal-doctor-profile .form-columns {
+        display: flex !important;
+        flex-direction: row !important;
+        gap: 16px !important;
+        width: 100% !important;
+    }
+
+    /* Inputs */
+    #modal-doctor-profile .input-icon-wrapper {
+        position: relative !important;
+        width: 100% !important;
+    }
+
+        #modal-doctor-profile .input-icon-wrapper > i:first-child {
+            position: absolute !important;
+            top: 50% !important;
+            left: 14px !important;
+            z-index: 1 !important;
+            color: var(--primary) !important;
+            font-size: 14px !important;
+            pointer-events: none !important;
+            transform: translateY(-50%) !important;
+        }
+
+    #modal-doctor-profile .form-control {
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 11px 14px 11px 40px !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 8px !important;
+        outline: none !important;
+        color: var(--text-main) !important;
+        background-color: #ffffff !important;
+        font-family: inherit !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        box-shadow: none !important;
+        transition: all 0.2s ease;
+    }
+
+        #modal-doctor-profile .form-control:focus {
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 0 4px var(--primary-light) !important;
+        }
+
+    #modal-doctor-profile select.form-control {
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        -moz-appearance: none !important;
+        background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%234f46e5%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E") !important;
+        background-repeat: no-repeat !important;
+        background-position: right 14px center !important;
+        background-size: 10px !important;
+        cursor: pointer !important;
+    }
+
+    /* Password Eye Icon */
+    #modal-doctor-profile .has-suffix-icon {
+        padding-right: 42px !important;
+    }
+
+    #modal-doctor-profile .suffix-icon {
+        position: absolute !important;
+        top: 50% !important;
+        right: 14px !important;
+        left: auto !important;
+        transform: translateY(-50%) !important;
+        cursor: pointer !important;
+        color: #94a3b8 !important;
+        z-index: 2 !important;
+        font-size: 14px !important;
+    }
+
+        #modal-doctor-profile .suffix-icon:hover {
+            color: var(--primary) !important;
+        }
+
+    /* Admin Hint */
+    #modal-doctor-profile .admin-hint {
+        background: #eef2ff;
+        border: 1px solid #c7d2fe;
+        color: #4338ca;
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    /* Footer */
+    #modal-doctor-profile .profile-footer {
+        display: flex !important;
+        flex-direction: row !important;
+        gap: 14px !important;
+        margin-top: 4px !important;
+    }
+
+    #modal-doctor-profile .btn-discard {
+        display: inline-flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        flex: 1 !important;
+        padding: 14px !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 8px !important;
+        background: #ffffff !important;
+        color: #475569 !important;
+        font-size: 14px !important;
+        font-weight: 800 !important;
+        cursor: pointer !important;
+        transition: all 0.2s ease !important;
+    }
+
+        #modal-doctor-profile .btn-discard:hover {
+            background: #f8fafc !important;
+            color: #0f172a !important;
+        }
+
+    #modal-doctor-profile .btn-save {
+        display: inline-flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 8px !important;
+        flex: 1 !important;
+        padding: 14px !important;
+        border: none !important;
+        border-radius: 8px !important;
+        background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+        color: #ffffff !important;
+        font-size: 14px !important;
+        font-weight: 800 !important;
+        cursor: pointer !important;
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3) !important;
+        transition: all 0.25s ease !important;
+    }
+
+        #modal-doctor-profile .btn-save:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.45) !important;
+        }
+
+/* Responsive */
+@media (max-width: 720px) {
+    #modal-doctor-profile .form-grid-3 {
+        grid-template-columns: 1fr !important;
+    }
+
+    #modal-doctor-profile .form-columns {
+        flex-direction: column !important;
+    }
+
+    #modal-doctor-profile .profile-footer {
+        flex-direction: column-reverse !important;
+    }
+}

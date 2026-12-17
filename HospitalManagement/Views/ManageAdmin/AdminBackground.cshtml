@@ -1,5 +1,7 @@
 ﻿@{
     ViewBag.Title = "AdminBackground";
+    Layout = null;
+    var activeTab = (ViewBag.ActiveTab ?? "doctors").ToString().ToLower();
 }
 
 @Styles.Render("~/Content/CSS/AdminBackground.css")
@@ -17,14 +19,12 @@
     <title>Admin Dashboard</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <link rel="stylesheet" href="ManageDoctor.css">
 </head>
 <body>
 
     <div class="toast-container" id="toast-container"></div>
 
-    <!-- Sidebar -->
+    <!-- ================= SIDEBAR ================= -->
     <aside class="sidebar">
         <div class="profile-section">
             <div class="avatar-wrapper">
@@ -36,10 +36,18 @@
         </div>
 
         <div class="nav-menu">
-            <div class="nav-item active" onclick="switchPage('page-doctors', this)"><i class="fas fa-user-md"></i> Doctors</div>
-            <div class="nav-item" onclick="switchPage('page-patients', this)"><i class="fas fa-hospital-user"></i> Patients</div>
-            <div class="nav-item" onclick="switchPage('page-appointments', this)"><i class="fas fa-calendar-alt"></i> Appointments</div>
-            <div class="nav-item" onclick="switchPage('page-branches', this)"><i class="fas fa-hospital"></i> Branch</div>
+            <div class="nav-item @(activeTab == "doctors" ? "active" : "")" onclick="switchPage('page-doctors', this)">
+                <i class="fas fa-user-md"></i> Doctors
+            </div>
+            <div class="nav-item @(activeTab == "patients" ? "active" : "")" onclick="switchPage('page-patients', this)">
+                <i class="fas fa-hospital-user"></i> Patients
+            </div>
+            <div class="nav-item @(activeTab == "appointments" ? "active" : "")" onclick="switchPage('page-appointments', this)">
+                <i class="fas fa-calendar-alt"></i> Appointments
+            </div>
+            <div class="nav-item @(activeTab == "branches" ? "active" : "")" onclick="switchPage('page-branches', this)">
+                <i class="fas fa-hospital"></i> Branch
+            </div>
             <div class="nav-item"><i class="fas fa-cog"></i> Profile</div>
         </div>
 
@@ -54,24 +62,21 @@
         <div id="modal-container"></div>
 
         <!-- 1. DOCTORS PAGE -->
-        <div id="page-doctors" class="page active">
+        <div id="page-doctors" class="page @(activeTab == "doctors" ? "active" : "")">
             <header class="header">
                 <div class="page-title">Manage Doctors</div>
                 <div class="date-badge"><i class="far fa-calendar-alt"></i> <span class="current-date-text"></span></div>
             </header>
 
-            <!-- Card Wrapper for Doctor Table -->
             <div class="card doctors-card">
-                <!-- Filter Bar -->
                 <div class="table-header-bar">
                     <div class="flex gap-2 items-center">
                         <div class="search-box">
                             <i class="fas fa-search"></i>
-                            <input type="text" id="doc-search" placeholder="Search Doctor..." oninput="renderDoctorsPage()">
+                            <input type="text" id="doc-search" placeholder="Search Doctor..." oninput="reloadDoctorsTable(1)">
                         </div>
-                        <select class="branch-select" id="doc-status-filter" onchange="renderDoctorsPage()">
-                            <option value="All">All Statuses</option>
-                            <option value="active">Active</option>
+                        <select class="branch-select" id="doc-status-filter" onchange="reloadDoctorsTable(1)">
+                            <option value="active" selected>Active</option>
                             <option value="disabled">Disabled</option>
                         </select>
                     </div>
@@ -80,70 +85,38 @@
                     </button>
                 </div>
 
-                <!-- Table -->
-                <div class="table-container">
-                    <table class="doctors-table">
-                        <thead>
-                            <tr>
-                                <th class="th-doc-info">Doctor Info</th>
-                                <th class="th-specialty">Specialty</th>
-                                <th class="th-contact">Contact</th>
-                                <th class="th-status">Status</th>
-                                <th class="th-actions">Action</th>
-                            </tr>
-                        </thead>
-                        <tbody id="doctor-table-body">
-                            <!-- Your JS will populate this -->
-                        </tbody>
-                    </table>
+                <div id="doctor-table-container">
+                    @Html.Action("_DoctorsTable", "ManageAdmin", new { docPage = 1 })
                 </div>
             </div>
         </div>
 
         <!-- 2. PATIENTS PAGE -->
-        <div id="page-patients" class="page">
+        <div id="page-patients" class="page @(activeTab == "patients" ? "active" : "")">
             <header class="header">
                 <div class="page-title">Manage Patients</div>
                 <div class="date-badge"><i class="far fa-calendar-alt"></i> <span class="current-date-text"></span></div>
             </header>
 
-            <!-- Card Wrapper for Patient Table -->
             <div class="card patients-card">
-                <!-- Filter Bar -->
                 <div class="table-header-bar">
                     <div class="flex gap-2 items-center">
                         <div class="search-box">
                             <i class="fas fa-search"></i>
-                            <input type="text" id="patient-search" placeholder="Search Patient..." oninput="renderPatientsPage()">
+                            <input type="text" id="patient-search" placeholder="Search Patient..." oninput="reloadPatientsTable(1)">
                         </div>
-                        <select class="branch-select" id="patient-status-filter" onchange="renderPatientsPage()">
-                            <option value="all">All Statuses</option>
-                            <option value="active">Active</option>
+                        <select class="branch-select" id="patient-status-filter" onchange="reloadPatientsTable(1)">
+                            <option value="active" selected>Active</option>
                             <option value="disabled">Disabled</option>
                         </select>
                     </div>
                     <button class="btn btn-success" onclick="openPartialModal('/ManageAdmin/AddPatient', 'modal-add-patient')">
                         <i class="fas fa-plus"></i> Add Patient <i class="fas fa-procedures"></i>
                     </button>
-
                 </div>
 
-                <!-- Table -->
-                <div class="table-container">
-                    <table class="patients-table">
-                        <thead>
-                            <tr>
-                                <th class="th-patient-info">Patient Info</th>
-                                <th class="th-gender-age">Gender / Age</th>
-                                <th class="th-contact">Contact</th>
-                                <th class="th-status">Status</th>
-                                <th class="th-actions">Action</th>
-                            </tr>
-                        </thead>
-                        <tbody id="patient-table-body">
-                            <!-- Your JS will populate this -->
-                        </tbody>
-                    </table>
+                <div id="patient-table-container">
+                    @Html.Action("_PatientsTable", "ManageAdmin", new { patPage = 1 })
                 </div>
             </div>
         </div>

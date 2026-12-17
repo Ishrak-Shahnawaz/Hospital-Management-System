@@ -3,8 +3,24 @@
   "WorkspaceRootPath": "C:\\Users\\Ishrak\\Desktop\\VisualStudio\\MVCproject\\HospitalManagement\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{C1E3B29C-05D8-4063-A7DD-B9B489144554}|HospitalManagement\\HospitalManagement.csproj|C:\\Users\\Ishrak\\Desktop\\VisualStudio\\MVCproject\\HospitalManagement\\hospitalmanagement\\models\\doctor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C1E3B29C-05D8-4063-A7DD-B9B489144554}|HospitalManagement\\HospitalManagement.csproj|solutionrelative:hospitalmanagement\\models\\doctor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{C1E3B29C-05D8-4063-A7DD-B9B489144554}|HospitalManagement\\HospitalManagement.csproj|c:\\users\\ishrak\\desktop\\visualstudio\\mvcproject\\hospitalmanagement\\hospitalmanagement\\views\\manageadmin\\adminbackground.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C1E3B29C-05D8-4063-A7DD-B9B489144554}|HospitalManagement\\HospitalManagement.csproj|solutionrelative:hospitalmanagement\\views\\manageadmin\\adminbackground.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C1E3B29C-05D8-4063-A7DD-B9B489144554}|HospitalManagement\\HospitalManagement.csproj|c:\\users\\ishrak\\desktop\\visualstudio\\mvcproject\\hospitalmanagement\\hospitalmanagement\\views\\manageadmin\\_patientstable.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C1E3B29C-05D8-4063-A7DD-B9B489144554}|HospitalManagement\\HospitalManagement.csproj|solutionrelative:hospitalmanagement\\views\\manageadmin\\_patientstable.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C1E3B29C-05D8-4063-A7DD-B9B489144554}|HospitalManagement\\HospitalManagement.csproj|c:\\users\\ishrak\\desktop\\visualstudio\\mvcproject\\hospitalmanagement\\hospitalmanagement\\views\\manageadmin\\_doctorstable.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C1E3B29C-05D8-4063-A7DD-B9B489144554}|HospitalManagement\\HospitalManagement.csproj|solutionrelative:hospitalmanagement\\views\\manageadmin\\_doctorstable.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C1E3B29C-05D8-4063-A7DD-B9B489144554}|HospitalManagement\\HospitalManagement.csproj|c:\\users\\ishrak\\desktop\\visualstudio\\mvcproject\\hospitalmanagement\\hospitalmanagement\\scripts\\js\\adminbackground.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{C1E3B29C-05D8-4063-A7DD-B9B489144554}|HospitalManagement\\HospitalManagement.csproj|solutionrelative:hospitalmanagement\\scripts\\js\\adminbackground.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C1E3B29C-05D8-4063-A7DD-B9B489144554}|HospitalManagement\\HospitalManagement.csproj|c:\\users\\ishrak\\desktop\\visualstudio\\mvcproject\\hospitalmanagement\\hospitalmanagement\\controllers\\manageadmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C1E3B29C-05D8-4063-A7DD-B9B489144554}|HospitalManagement\\HospitalManagement.csproj|solutionrelative:hospitalmanagement\\controllers\\manageadmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -14,19 +30,75 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "_PatientsTable.cshtml",
+              "DocumentMoniker": "C:\\Users\\Ishrak\\Desktop\\VisualStudio\\MVCproject\\HospitalManagement\\HospitalManagement\\Views\\ManageAdmin\\_PatientsTable.cshtml",
+              "RelativeDocumentMoniker": "HospitalManagement\\Views\\ManageAdmin\\_PatientsTable.cshtml",
+              "ToolTip": "C:\\Users\\Ishrak\\Desktop\\VisualStudio\\MVCproject\\HospitalManagement\\HospitalManagement\\Views\\ManageAdmin\\_PatientsTable.cshtml",
+              "RelativeToolTip": "HospitalManagement\\Views\\ManageAdmin\\_PatientsTable.cshtml",
+              "ViewState": "AgIAADkAAAAAAAAAAAAAAFQAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-17T10:17:39.437Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "_DoctorsTable.cshtml",
+              "DocumentMoniker": "C:\\Users\\Ishrak\\Desktop\\VisualStudio\\MVCproject\\HospitalManagement\\HospitalManagement\\Views\\ManageAdmin\\_DoctorsTable.cshtml",
+              "RelativeDocumentMoniker": "HospitalManagement\\Views\\ManageAdmin\\_DoctorsTable.cshtml",
+              "ToolTip": "C:\\Users\\Ishrak\\Desktop\\VisualStudio\\MVCproject\\HospitalManagement\\HospitalManagement\\Views\\ManageAdmin\\_DoctorsTable.cshtml",
+              "RelativeToolTip": "HospitalManagement\\Views\\ManageAdmin\\_DoctorsTable.cshtml",
+              "ViewState": "AgIAACcAAAAAAAAAAAAAAEQAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-17T10:13:04.118Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AdminBackground.js",
+              "DocumentMoniker": "C:\\Users\\Ishrak\\Desktop\\VisualStudio\\MVCproject\\HospitalManagement\\HospitalManagement\\Scripts\\JS\\AdminBackground.js",
+              "RelativeDocumentMoniker": "HospitalManagement\\Scripts\\JS\\AdminBackground.js",
+              "ToolTip": "C:\\Users\\Ishrak\\Desktop\\VisualStudio\\MVCproject\\HospitalManagement\\HospitalManagement\\Scripts\\JS\\AdminBackground.js",
+              "RelativeToolTip": "HospitalManagement\\Scripts\\JS\\AdminBackground.js",
+              "ViewState": "AgIAAJUAAAAAAAAAAAAswKgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-12-17T10:11:31.801Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "Doctor.cs",
-              "DocumentMoniker": "C:\\Users\\Ishrak\\Desktop\\VisualStudio\\MVCproject\\HospitalManagement\\HospitalManagement\\Models\\Doctor.cs",
-              "RelativeDocumentMoniker": "HospitalManagement\\Models\\Doctor.cs",
-              "ToolTip": "C:\\Users\\Ishrak\\Desktop\\VisualStudio\\MVCproject\\HospitalManagement\\HospitalManagement\\Models\\Doctor.cs",
-              "RelativeToolTip": "HospitalManagement\\Models\\Doctor.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Title": "AdminBackground.cshtml",
+              "DocumentMoniker": "C:\\Users\\Ishrak\\Desktop\\VisualStudio\\MVCproject\\HospitalManagement\\HospitalManagement\\Views\\ManageAdmin\\AdminBackground.cshtml",
+              "RelativeDocumentMoniker": "HospitalManagement\\Views\\ManageAdmin\\AdminBackground.cshtml",
+              "ToolTip": "C:\\Users\\Ishrak\\Desktop\\VisualStudio\\MVCproject\\HospitalManagement\\HospitalManagement\\Views\\ManageAdmin\\AdminBackground.cshtml",
+              "RelativeToolTip": "HospitalManagement\\Views\\ManageAdmin\\AdminBackground.cshtml",
+              "ViewState": "AgIAAEIAAAAAAAAAAAAAAG4AAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-17T09:57:53.732Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ManageAdminController.cs",
+              "DocumentMoniker": "C:\\Users\\Ishrak\\Desktop\\VisualStudio\\MVCproject\\HospitalManagement\\HospitalManagement\\Controllers\\ManageAdminController.cs",
+              "RelativeDocumentMoniker": "HospitalManagement\\Controllers\\ManageAdminController.cs",
+              "ToolTip": "C:\\Users\\Ishrak\\Desktop\\VisualStudio\\MVCproject\\HospitalManagement\\HospitalManagement\\Controllers\\ManageAdminController.cs",
+              "RelativeToolTip": "HospitalManagement\\Controllers\\ManageAdminController.cs",
+              "ViewState": "AgIAAFgAAAAAAAAAAAAkwFwAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-14T09:23:53.629Z",
+              "WhenOpened": "2026-12-17T09:54:34.021Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             }

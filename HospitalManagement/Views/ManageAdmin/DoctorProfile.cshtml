@@ -1,0 +1,232 @@
+﻿@model HospitalManagement.Models.Doctor
+@{
+    Layout = null;
+    var isActive = Model.doctor_status == "active";
+}
+
+@Styles.Render("~/Content/CSS/DoctorProfile.css")
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Doctor Profile Modal -->
+    <div class="modal-overlay active" id="modal-doctor-profile">
+        <div class="modal-content">
+
+            <form method="post" action="@Url.Action("SaveDoctorProfile", "ManageAdmin")">
+                @Html.HiddenFor(m => m.doctor_id)
+
+                <!-- Header -->
+                <div class="profile-header">
+                    <div class="profile-header-left">
+                        <h3>
+                            <i class="fas fa-user-md"></i> Doctor Profile
+                        </h3>
+                        <span class="doctor-id-pill">ID: #@Model.doctor_id</span>
+                        <span class="status-badge @(isActive ? "status-active" : "status-disabled")">
+                            <i class="fas @(isActive ? "fa-check-circle" : "fa-times-circle")"></i>
+                            @(isActive ? "Active" : "Disabled")
+                        </span>
+                    </div>
+                    <button type="button" class="modal-close" onclick="closeModal('modal-doctor-profile')">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <!-- Body -->
+                <div class="profile-body">
+
+                    <!-- Professional Info -->
+                    <div class="form-section">
+                        <div class="section-title">Professional Information</div>
+
+                        <div>
+                            <label class="form-label">Full Name</label>
+                            <div class="input-icon-wrapper">
+                                <i class="fas fa-user-md"></i>
+                                <input type="text" name="doctor_name" value="@Model.doctor_name" class="form-control" required>
+                            </div>
+                        </div>
+
+                        <div class="form-grid-3">
+                            <div>
+                                <label class="form-label">Specialty</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fas fa-stethoscope"></i>
+                                    <input type="text" name="doctor_specialty" value="@Model.doctor_specialty" class="form-control" required>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="form-label">Qualification</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <input type="text" name="doctor_qualification" value="@Model.doctor_qualification" class="form-control" placeholder="MBBS, FCPS">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="form-label">Gender</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fas fa-venus-mars"></i>
+                                    <select name="doctor_gender" class="form-control">
+                                        <option value="Male" @(Model.doctor_gender == "Male" ? "selected" : "")>Male</option>
+                                        <option value="Female" @(Model.doctor_gender == "Female" ? "selected" : "")>Female</option>
+                                        <option value="Other" @(Model.doctor_gender == "Other" ? "selected" : "")>Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-grid-3">
+                            <div>
+                                <label class="form-label">DOB</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <input type="date" id="doc-prof-dob" name="doctor_dob"
+                                           value="@(Model.doctor_dob.HasValue ? Model.doctor_dob.Value.ToString("yyyy-MM-dd") : "")"
+                                           class="form-control"
+                                           oninput="calculateDoctorAge('doc-prof-dob', 'doc-prof-age')">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="form-label">Age</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fas fa-hourglass-half"></i>
+                                    <input type="text" id="doc-prof-age" class="form-control" readonly placeholder="Auto">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="form-label">Account Status</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fas fa-toggle-on"></i>
+                                    <select name="doctor_status" class="form-control">
+                                        <option value="active" @(Model.doctor_status == "active" ? "selected" : "")>Active</option>
+                                        <option value="disabled" @(Model.doctor_status == "disabled" ? "selected" : "")>Disabled</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="form-label">Address</label>
+                            <div class="input-icon-wrapper">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <input type="text" name="doctor_address" value="@Model.doctor_address" class="form-control" placeholder="Doctor Address">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact + Admin Controls -->
+                    <div class="form-columns">
+
+                        <!-- Contact Info -->
+                        <div class="form-section">
+                            <div class="section-title">Contact Info</div>
+
+                            <div>
+                                <label class="form-label">Email</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fas fa-envelope"></i>
+                                    <input type="email" name="doctor_email" value="@Model.doctor_email" class="form-control" required>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="form-label">Phone</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fas fa-phone"></i>
+                                    <input type="text" name="doctor_phone_number" value="@Model.doctor_phone_number" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Admin Password Reset -->
+                        <div class="form-section">
+                            <div class="section-title">Password Reset</div>
+
+                            <div class="admin-hint">
+                                <i class="fas fa-info-circle"></i>
+                                Leave blank if you do not want to change the password.
+                            </div>
+
+                            <div>
+                                <label class="form-label">New Password</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fas fa-key"></i>
+                                    <input type="password" id="doc-prof-new-pass" name="new_password" class="form-control has-suffix-icon" placeholder="New Password">
+                                    <i class="fas fa-eye suffix-icon" onclick="toggleDoctorPassword('doc-prof-new-pass', this)"></i>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="form-label">Confirm Password</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fas fa-check-double"></i>
+                                    <input type="password" id="doc-prof-confirm-pass" name="confirm_password" class="form-control has-suffix-icon" placeholder="Confirm Password">
+                                    <i class="fas fa-eye suffix-icon" onclick="toggleDoctorPassword('doc-prof-confirm-pass', this)"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="profile-footer">
+                        <button type="button" class="btn-discard" onclick="closeModal('modal-doctor-profile')">
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn-save">
+                            <i class="fas fa-save"></i> Save Profile
+                        </button>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+                        function closeModal(id) {
+                            const el = document.getElementById(id);
+                            if (el) el.classList.remove('active');
+                        }
+
+                        function toggleDoctorPassword(inputId, iconElement) {
+                            const input = document.getElementById(inputId);
+                            if (input.type === 'password') {
+                                input.type = 'text';
+                                iconElement.classList.remove('fa-eye');
+                                iconElement.classList.add('fa-eye-slash');
+                            } else {
+                                input.type = 'password';
+                                iconElement.classList.remove('fa-eye-slash');
+                                iconElement.classList.add('fa-eye');
+                            }
+                        }
+
+                        function calculateDoctorAge(dobId, ageId) {
+                            const dobVal = document.getElementById(dobId).value;
+                            if (!dobVal) return;
+                            const birthDate = new Date(dobVal);
+                            const today = new Date();
+                            let age = today.getFullYear() - birthDate.getFullYear();
+                            const m = today.getMonth() - birthDate.getMonth();
+                            if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) age--;
+                            if (age >= 0) document.getElementById(ageId).value = age;
+                        }
+
+                        document.addEventListener('DOMContentLoaded', function () {
+                            calculateDoctorAge('doc-prof-dob', 'doc-prof-age');
+                        });
+    </script>
+</body>
+</html>

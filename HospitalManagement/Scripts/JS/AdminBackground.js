@@ -117,6 +117,10 @@ function switchPage(pageId, element) {
     const selectedPage = document.getElementById(pageId);
     if (selectedPage) selectedPage.classList.add('active');
     if (element) element.classList.add('active');
+
+    // Remember tab across reloads
+    const tabName = pageId.replace('page-', '');
+    history.replaceState(null, '', '?tab=' + tabName);
 }
 
 function showToast(message, type = 'info') {
@@ -134,12 +138,47 @@ function showToast(message, type = 'info') {
 }
 
 /* =========================================
-6. INITIALIZATION
+6. HELPING
+========================================= */
+function reloadDoctorsTable(page = 1) {
+    const search = document.getElementById('doc-search')?.value || '';
+    const status = document.getElementById('doc-status-filter')?.value || 'All';
+
+    fetch(`/ManageAdmin/_DoctorsTable?docPage=${page}&search=${encodeURIComponent(search)}&status=${status}`)
+        .then(r => r.text())
+        .then(html => {
+            document.getElementById('doctor-table-container').innerHTML = html;
+        });
+}
+
+function toggleDoctor(id, page = 1) {
+    fetch('/ManageAdmin/ToggleDoctorStatus?id=' + id)
+        .then(() => reloadDoctorsTable(page));
+}
+
+function reloadPatientsTable(page = 1) {
+    const search = document.getElementById('patient-search')?.value || '';
+    const status = document.getElementById('patient-status-filter')?.value || 'all';
+
+    fetch(`/ManageAdmin/_PatientsTable?patPage=${page}&search=${encodeURIComponent(search)}&status=${encodeURIComponent(status)}`)
+        .then(r => r.text())
+        .then(html => {
+            document.getElementById('patient-table-container').innerHTML = html;
+        });
+}
+
+function togglePatient(id, page = 1) {
+    fetch('/ManageAdmin/TogglePatientStatus?id=' + id)
+        .then(() => reloadPatientsTable(page));
+}
+
+/* =========================================
+7. INITIALIZATION
 ========================================= */
 window.addEventListener('DOMContentLoaded', () => {
     setLiveDate();
     renderCalendar();
-    selectDate(selectedDateStr); // Instantly updates the table badge to today
+    selectDate(selectedDateStr);
 });
 
 // Function to fetch and show the modal

@@ -1,0 +1,112 @@
+@{
+    var patients = (IEnumerable<dynamic>)ViewBag.Patients;
+    int patPage = ViewBag.PatPage ?? 1;
+    int totalPatPages = ViewBag.TotalPatPages ?? 0;
+}
+
+<div class="table-container">
+    <table class="patients-table">
+        <thead>
+            <tr>
+                <th class="th-patient-info">Patient Info</th>
+                <th class="th-gender-age">Gender / Age</th>
+                <th class="th-contact">Contact</th>
+                <th class="th-status">Status</th>
+                <th class="th-actions">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (patients != null && patients.Any())
+            {
+                foreach (var p in patients)
+                {
+                    var initials = p.patient_name.Substring(0, 2).ToUpper();
+                    var isActive = p.patient_status == "active";
+
+                    var age = "N/A";
+                    DateTime dobDate;
+                    if (DateTime.TryParse(Convert.ToString(p.patient_dob), out dobDate))
+                    {
+                        var today = DateTime.Today;
+                        var calculatedAge = today.Year - dobDate.Year - (today.DayOfYear < dobDate.DayOfYear ? 1 : 0);
+                        if (calculatedAge >= 0)
+                        {
+                            age = calculatedAge + " Years Old";
+                        }
+                    }
+
+                    <tr>
+                        <td>
+                            <div class="patient-cell-new">
+                                <div class="patient-avatar">@initials</div>
+                                <div class="patient-info">
+                                    <span class="patient-name">@p.patient_name</span>
+                                    <span class="patient-id">ID: @p.patient_id</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="contact-line">@p.patient_gender</div>
+                            <div class="contact-line">@age</div>
+                        </td>
+                        <td>
+                            <div class="contact-line"><i class="far fa-envelope"></i> @p.patient_email</div>
+                            <div class="contact-line"><i class="fas fa-phone"></i> @(p.patient_phone_number ?? "N/A")</div>
+                        </td>
+                        <td class="text-center">
+                            <span class="status-badge @(isActive ? "status-active" : "status-disabled")">
+                                <i class="fas @(isActive ? "fa-check-circle" : "fa-times-circle")"></i>
+                                @(isActive ? "Active" : "Disabled")
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            <div class="action-cell">
+                                @if (isActive)
+                                {
+                                    <a class="btn-set-schedule" href="@Url.Action("PatientHistory", "ManageAdmin", new { id = p.patient_id })">
+                                        <i class="fas fa-history"></i> History
+                                    </a>
+                                    <a class="btn-reactivate" href="javascript:void(0);" onclick="openPartialModal('/ManageAdmin/PatientProfile?id=@p.patient_id', 'modal-patient-profile')">
+                                        <i class="fas fa-user"></i> Profile
+                                    </a>
+                                    <a class="btn-disable" href="javascript:void(0);" onclick="togglePatient(@p.patient_id, @patPage)">
+                                        <i class="fas fa-ban"></i> Disable
+                                    </a>
+                                }
+                                else
+                                {
+                                    <a class="btn-reactivate" href="javascript:void(0);" onclick="togglePatient(@p.patient_id, @patPage)">
+                                        <i class="fas fa-undo"></i> Reactivate
+                                    </a>
+                                    <a class="btn-delete" href="@Url.Action("DeletePatient", "ManageAdmin", new { id = p.patient_id })">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </a>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5" style="text-align:center;padding:30px;color:#94a3b8;">No patients found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="pagination-bar">
+        <span class="page-info">Page @patPage of @(totalPatPages == 0 ? 1 : totalPatPages)</span>
+        <div class="pagination-buttons">
+            <button class="page-btn" @(patPage <= 1 ? "disabled" : "")
+                    onclick="reloadPatientsTable(@(patPage - 1))">
+                <i class="fas fa-chevron-left"></i> Prev
+            </button>
+            <button class="page-btn" @(patPage >= totalPatPages ? "disabled" : "")
+                    onclick="reloadPatientsTable(@(patPage + 1))">
+                Next <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+</div>

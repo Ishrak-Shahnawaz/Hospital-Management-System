@@ -19,8 +19,6 @@ namespace HospitalManagement.Models
 
         public int doctor_id { get; set; }
         public int patient_id { get; set; }
-
-        [Index("IX_Appointment_Schedule", IsUnique = true)]
         public int schedule_id { get; set; }
 
         [Required]

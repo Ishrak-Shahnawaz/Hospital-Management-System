@@ -7,11 +7,9 @@ namespace HospitalManagement.Models
     [Table("Vital")]
     public class Vital
     {
+        // Primary Key AND Foreign Key (required for 1-to-1 in EF6)
         [Key]
-        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public int vital_id { get; set; }
-
-        [Index("IX_Vital_Appointment", IsUnique = true)]
+        [ForeignKey("Appointment")]
         public int appointment_id { get; set; }
 
         [Column(TypeName = "decimal")]
@@ -30,7 +28,6 @@ namespace HospitalManagement.Models
 
         public DateTime recorded_at { get; set; } = DateTime.Now;
 
-        [ForeignKey("appointment_id")]
         public virtual Appointment Appointment { get; set; }
     }
 }
